@@ -11,27 +11,32 @@ You sign in with your DreamLake account (OAuth). The tools act as you and only r
 ```
 codex plugin marketplace add dreamlake-ai/dreamlake-plugins
 codex plugin add dreamlake@dreamlake
+codex mcp login dreamlake
 ```
 
-**ChatGPT:** add the marketplace `dreamlake-ai/dreamlake-plugins` in your plugin settings, then install DreamLake.
+**ChatGPT desktop app:** run the Codex commands above, then quit and reopen ChatGPT.
+
+**ChatGPT on the web:** add `https://mcp.dreamlake.ai/mcp` as a custom MCP server.
+
+**ChatGPT Business and Enterprise:** an admin imports `https://github.com/dreamlake-ai/dreamlake-plugins` in the Admin Console under **Plugins**, **Add**, **Import marketplace**.
 
 ## The DreamLake CLI in Codex
 
-The plugin includes the DreamLake skills, which run the DreamLake CLI (`dl`). Install it and sign in once in your terminal:
+The skills also run the DreamLake CLI (`dl`). If it is missing, Codex offers to install it and starts the sign-in for you. To do it yourself:
 
 ```
 curl -fsSL https://dl.dreamlake.ai/install.sh | bash
-dl auth login
+dl login
 ```
 
-Codex runs commands in a sandbox without network by default, so `dl` can't reach DreamLake. Allow network in `~/.codex/config.toml`:
+Codex runs commands in a sandbox without network, so `dl` can't reach DreamLake. Allow network in `~/.codex/config.toml`, then start a new Codex session:
 
 ```toml
 [sandbox_workspace_write]
 network_access = true
 ```
 
-For one session only, start Codex with `codex -c sandbox_workspace_write.network_access=true`. The MCP tools work either way.
+Something not working? Ask Codex: "Set up DreamLake." Full guide: [docs.dreamlake.ai/plugin](https://docs.dreamlake.ai/plugin).
 
 ## Set up before?
 

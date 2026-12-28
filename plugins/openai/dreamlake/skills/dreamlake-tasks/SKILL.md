@@ -1,7 +1,7 @@
 ---
 name: dreamlake-tasks
 description: Design and operate DreamLake task folders, subtasks, waterfall and status views, progress events and linked Memos for prompts, comments, details and acceptance. Use for DreamLake task tracking inside a Project, not for execution scheduling; check the installed CLI and the target server before every operation.
-compatibility: Needs the DreamLake CLI (dl) in a local terminal, such as Claude Code or Codex. Without it, use the DreamLake MCP tools instead.
+compatibility: Needs the DreamLake MCP tools or the DreamLake CLI (dl). Before the first DreamLake step, check which one works (call whoami; run `command -v dl || ls ~/.local/bin/dl` and `dl auth status`). If neither works, don't just stop; follow the setup action of the dreamlake-cli skill to connect, install or sign in, and walk the user through it. In claude.ai, the Claude app or ChatGPT, use the MCP tools; the CLI runs only on the user's computer.
 ---
 
 # DreamLake Tasks

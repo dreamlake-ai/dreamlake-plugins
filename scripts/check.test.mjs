@@ -78,6 +78,15 @@ test('SKILL_INVALID', (t) => {
   assert.deepEqual(codes(root), ['SKILL_INVALID']);
 });
 
+test('SKILL_INVALID when a frontmatter value has an unquoted colon', (t) => {
+  const root = copyRepo(t);
+  for (const vendor of [CLAUDE, OPENAI]) {
+    const path = join(root, vendor, 'skills/dreamlake-memos/SKILL.md');
+    writeFileSync(path, readFileSync(path, 'utf8').replace(/\ncompatibility: [^\n]*\n/, '\ncompatibility: Needs dl: or MCP.\n'));
+  }
+  assert.deepEqual(codes(root), ['SKILL_INVALID']);
+});
+
 test('LOCK_MISMATCH', (t) => {
   const root = copyRepo(t);
   editJson(root, 'skills.lock.json', (j) => {

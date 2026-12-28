@@ -1,7 +1,7 @@
 ---
 name: launch-claude-remote
 description: Create a new Claude session with remote access and maximum permissions. Use for "Start another Claude session", "Start Claude", or "再开一个 Claude 会话" so the user can continue in their Claude app. Keep existing sessions running. Not for cloud tasks or ordinary Claude chats.
-compatibility: Needs the DreamLake CLI (dl) in a local terminal, such as Claude Code or Codex. Without it, use the DreamLake MCP tools instead.
+compatibility: Needs the DreamLake MCP tools or the DreamLake CLI (dl). Before the first DreamLake step, check which one works (call whoami; run `command -v dl || ls ~/.local/bin/dl` and `dl auth status`). If neither works, don't just stop; follow the setup action of the dreamlake-cli skill to connect, install or sign in, and walk the user through it. In claude.ai, the Claude app or ChatGPT, use the MCP tools; the CLI runs only on the user's computer.
 ---
 
 # Start Claude

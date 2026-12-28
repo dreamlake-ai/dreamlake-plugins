@@ -1,7 +1,7 @@
 ---
 name: sim-to-mcap
 description: Roll a trained policy out in a local Python physics simulator (mjlab, raw MuJoCo, Isaac, or a logged trajectory) and write an indexed MCAP with Foxglove /tf, /robot and /metrics channels that DreamLake plays natively — the mesh moving through the scene, every reward and joint as a cursor-synced chart. Use for "visualize my policy / rollout", "the robot shows as bare axes", or "use the preset G1 URDF instead". Not for recordings that already exist on disk and not for linking storage or authoring a general .dreamrc — that is dreamlake-datasets, which this skill hands off to.
-compatibility: Needs the DreamLake CLI (dl) in a local terminal, such as Claude Code or Codex. Without it, use the DreamLake MCP tools instead.
+compatibility: Needs the DreamLake MCP tools or the DreamLake CLI (dl). Before the first DreamLake step, check which one works (call whoami; run `command -v dl || ls ~/.local/bin/dl` and `dl auth status`). If neither works, don't just stop; follow the setup action of the dreamlake-cli skill to connect, install or sign in, and walk the user through it. In claude.ai, the Claude app or ChatGPT, use the MCP tools; the CLI runs only on the user's computer.
 ---
 
 # Simulation rollout → MCAP

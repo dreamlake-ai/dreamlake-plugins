@@ -1,7 +1,7 @@
 ---
 name: dreamlake-cli
 description: Install and log in to the DreamLake CLI, create or revoke API tokens and log in from CI, discover instructions and skills in the current Project folder, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, administer teams and guests, read or set access rules (who may add hosts, launch machines, use CI/CD), link saved sessions and agents to folders and Bindrs, link writes to sessions, manage Vault, register UDFs, push workflows. Routes compute (Python functions on a remote GPU, hosts, machines, Lakeshore, Stacks, AWS) to dreamlake-lakeshore and artifact, memo, task, scene, dataset, workflow-authoring and annotation work to their own skills.
-compatibility: Needs the DreamLake CLI (dl) in a local terminal, such as Claude Code or Codex. Without it, use the DreamLake MCP tools instead.
+compatibility: Needs the DreamLake MCP tools or the DreamLake CLI (dl). Before the first DreamLake step, check which one works (call whoami; run `command -v dl || ls ~/.local/bin/dl` and `dl auth status`). If neither works, don't just stop; follow the setup action of the dreamlake-cli skill to connect, install or sign in, and walk the user through it. In claude.ai, the Claude app or ChatGPT, use the MCP tools; the CLI runs only on the user's computer.
 ---
 
 # DreamLake CLI

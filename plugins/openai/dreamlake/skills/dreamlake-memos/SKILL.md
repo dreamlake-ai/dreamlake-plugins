@@ -1,7 +1,7 @@
 ---
 name: dreamlake-memos
 description: "Work with DreamLake Memos: find by meaning or prefix, read and edit with revision guards, inspect presence and selections, compare recent changes, manage versions and files, create or summarize memos, file into Projects, share by invitation or expiring link, link resources and transfer ownership. Use the Python SDK only for explicit SDK integration or a documented CLI gap."
-compatibility: Needs the DreamLake CLI (dl) in a local terminal, such as Claude Code or Codex. Without it, use the DreamLake MCP tools instead.
+compatibility: Needs the DreamLake MCP tools or the DreamLake CLI (dl). Before the first DreamLake step, check which one works (call whoami; run `command -v dl || ls ~/.local/bin/dl` and `dl auth status`). If neither works, don't just stop; follow the setup action of the dreamlake-cli skill to connect, install or sign in, and walk the user through it. In claude.ai, the Claude app or ChatGPT, use the MCP tools; the CLI runs only on the user's computer.
 ---
 
 # DreamLake Memos

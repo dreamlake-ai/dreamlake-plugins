@@ -1,7 +1,7 @@
 ---
 name: dreamlake-workflows
 description: Turn a natural-language data-production, labeling, or training goal into a complete DreamLake WorkflowSpec v1 JSON file (stages, typed compute/uda/sampler/control nodes, typed data edges), validate it against the bundled schema, publish it to the intended namespace with `dl workflow push`, report the canvas URL, and recover from validation failures or version questions. Use for "create / generate / design a workflow", "turn this description into a workflow", "push / publish this spec", or "why did validation fail". Not for the fixed video subtask-labeling workflow (video-labeling-workflow), verifying source paths (the `check` action of dreamlake-datasets), or Python pipelines.
-compatibility: Needs the DreamLake CLI (dl) in a local terminal, such as Claude Code or Codex. Without it, use the DreamLake MCP tools instead.
+compatibility: Needs the DreamLake MCP tools or the DreamLake CLI (dl). Before the first DreamLake step, check which one works (call whoami; run `command -v dl || ls ~/.local/bin/dl` and `dl auth status`). If neither works, don't just stop; follow the setup action of the dreamlake-cli skill to connect, install or sign in, and walk the user through it. In claude.ai, the Claude app or ChatGPT, use the MCP tools; the CLI runs only on the user's computer.
 ---
 
 # DreamLake workflows

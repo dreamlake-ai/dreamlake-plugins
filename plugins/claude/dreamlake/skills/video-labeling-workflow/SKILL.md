@@ -1,7 +1,7 @@
 ---
 name: video-labeling-workflow
 description: Create and publish the fixed video subtask-labeling workflow on DreamLake — collect a connected source plus the video and reference-annotation paths inside it, verify the worker can read them, fill the bundled five-stage template (LeRobot wrap → VLM subtask segmentation → WiLoR hand pose → scoring against the reference → publish as an annotation behind a review gate), confirm the resolved inputs, and push a workflow the user can Run from the canvas. Use for "create a video labeling workflow", "创建一个视频打标的 workflow", or segmenting a manipulation video into subtasks with hand pose and accuracy scores. Takes precedence over designing a new graph; use dreamlake-workflows only for a workflow this one does not cover.
-compatibility: Needs the DreamLake CLI (dl) in a local terminal, such as Claude Code or Codex. Without it, use the DreamLake MCP tools instead.
+compatibility: Needs the DreamLake MCP tools or the DreamLake CLI (dl). Before the first DreamLake step, check which one works (call whoami; run `command -v dl || ls ~/.local/bin/dl` and `dl auth status`). If neither works, don't just stop; follow the setup action of the dreamlake-cli skill to connect, install or sign in, and walk the user through it. In claude.ai, the Claude app or ChatGPT, use the MCP tools; the CLI runs only on the user's computer.
 ---
 
 # Create a video labeling workflow
