@@ -46,7 +46,7 @@ Update with `codex plugin marketplace upgrade dreamlake`.
 ## What you get
 
 - **Every app:** the DreamLake tools. Search and edit Memos, find past agent sessions by meaning, and work with Projects, datasets, artifacts and workflows.
-- **Claude Code and Codex:** the DreamLake CLI skills too, for uploads, downloads and the rest of `dl`. The first CLI task installs `dl` with the official script and runs `dl auth login`.
+- **Claude Code and Codex:** the DreamLake CLI skills too, for uploads, downloads and the rest of `dl`. Install `dl` once with `curl -fsSL https://dl.dreamlake.ai/install.sh | bash`, then run `dl auth login`. Codex also needs network allowed in its sandbox; see [the Codex notes](plugins/openai/dreamlake/README.md#the-dreamlake-cli-in-codex).
 
 ## Already set up DreamLake by hand?
 

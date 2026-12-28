@@ -17,7 +17,21 @@ codex plugin add dreamlake@dreamlake
 
 ## The DreamLake CLI in Codex
 
-The plugin includes the DreamLake skills. The first time a task needs the CLI, Codex installs `dl` with the official script and runs `dl auth login`, which opens your browser once.
+The plugin includes the DreamLake skills, which run the DreamLake CLI (`dl`). Install it and sign in once in your terminal:
+
+```
+curl -fsSL https://dl.dreamlake.ai/install.sh | bash
+dl auth login
+```
+
+Codex runs commands in a sandbox without network by default, so `dl` can't reach DreamLake. Allow network in `~/.codex/config.toml`:
+
+```toml
+[sandbox_workspace_write]
+network_access = true
+```
+
+For one session only, start Codex with `codex -c sandbox_workspace_write.network_access=true`. The MCP tools work either way.
 
 ## Set up before?
 
