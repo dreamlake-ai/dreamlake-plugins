@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "dreamlake",
+  "description": "Official DreamLake plugins for Claude.",
+  "owner": { "name": "DreamLake" },
+  "plugins": [
+    {
+      "name": "dreamlake",
+      "displayName": "DreamLake",
+      "description": "Use DreamLake from chat: search and edit Memos, find past agent sessions by meaning, and work with Projects, datasets, artifacts and workflows.",
+      "category": "productivity",
+      "source": "./plugins/claude/dreamlake",
+      "homepage": "https://dreamlake.ai"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "dreamlake",
+  "displayName": "DreamLake",
+  "version": "1.0.0",
+  "description": "Use DreamLake from chat: search and edit Memos, find past agent sessions by meaning, and work with Projects, datasets, artifacts and workflows.",
+  "author": { "name": "DreamLake", "url": "https://dreamlake.ai" },
+  "homepage": "https://dreamlake.ai",
+  "repository": "https://github.com/dreamlake-ai/dreamlake-plugins",
+  "keywords": ["dreamlake", "physical-ai", "robotics", "research", "memos", "datasets"],
+  "icon": "./assets/logo.png"
+}
