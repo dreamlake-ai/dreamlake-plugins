@@ -13,40 +13,49 @@
 
 ## Claude
 
-**claude.ai and Claude desktop**
-
-1. In your plugin settings, add the marketplace `dreamlake-ai/dreamlake-plugins`.
-2. Install DreamLake, then connect it under Connectors.
-
-On Team and Enterprise plans, an Owner first adds `https://mcp.dreamlake.ai/mcp` as a custom connector in Organization settings > Connectors.
-
 **Claude Code**
 
 ```
-/plugin install dreamlake --marketplace dreamlake-ai/dreamlake-plugins
+claude plugin install dreamlake --marketplace dreamlake-ai/dreamlake-plugins
+claude mcp login plugin:dreamlake:dreamlake
 ```
 
-Update with `/plugin marketplace update dreamlake`.
+**claude.ai and the Claude desktop app**
 
-## ChatGPT and Codex
+1. Open **Plugins** in the sidebar (on some accounts: **Customize**, then **Plugins**).
+2. Click **Add**, then **Add marketplace**, and enter `dreamlake-ai/dreamlake-plugins`.
+3. Add **DreamLake** from that marketplace.
+4. Connect its **DreamLake** connector and sign in.
 
-**ChatGPT desktop:** in your plugin settings, add the marketplace `dreamlake-ai/dreamlake-plugins`, then install DreamLake.
+On Team and Enterprise plans, an Owner first adds `https://mcp.dreamlake.ai/mcp` as a custom connector in Organization settings > Connectors.
 
-**ChatGPT web:** in your plugin settings, add the marketplace `dreamlake-ai/dreamlake-plugins`, then install DreamLake.
+## Codex and ChatGPT
 
 **Codex**
 
 ```
 codex plugin marketplace add dreamlake-ai/dreamlake-plugins
 codex plugin add dreamlake@dreamlake
+codex mcp login dreamlake
 ```
 
-Update with `codex plugin marketplace upgrade dreamlake`.
+**ChatGPT desktop app:** run the Codex commands above, then quit and reopen ChatGPT.
+
+**ChatGPT on the web:** add `https://mcp.dreamlake.ai/mcp` as a custom MCP server.
+
+**ChatGPT Business and Enterprise:** an admin imports this repository in the Admin Console under **Plugins**, **Add**, **Import marketplace**.
 
 ## What you get
 
 - **Every app:** the DreamLake tools. Search and edit Memos, find past agent sessions by meaning, and work with Projects, datasets, artifacts and workflows.
-- **Claude Code and Codex:** the DreamLake CLI skills too, for uploads, downloads and the rest of `dl`. The first CLI task installs `dl` with the official script and runs `dl auth login`.
+- **Claude Code and Codex:** the DreamLake skills too. They also run the DreamLake CLI for uploads and downloads; if it is missing, the agent offers to install it. In Codex, [let commands reach DreamLake](https://docs.dreamlake.ai/plugin#let-codex-reach-dreamlake).
+
+Something not working? Ask the agent: "Set up DreamLake." Full guide: [docs.dreamlake.ai/plugin](https://docs.dreamlake.ai/plugin).
+
+## Update
+
+- Claude Code: `claude plugin marketplace update dreamlake`, then `claude plugin update dreamlake@dreamlake`.
+- Codex: `codex plugin marketplace upgrade dreamlake`.
 
 ## Already set up DreamLake by hand?
 

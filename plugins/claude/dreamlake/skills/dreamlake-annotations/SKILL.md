@@ -1,7 +1,7 @@
 ---
 name: dreamlake-annotations
 description: Upload data to DreamLake annotations with the Python SDK (`dreamlake.annotation`) — annotated robot-training episodes (video + per-frame joints + action segments + optional 3D reconstruction, single- or multi-camera) via the VideoAnnotation preset, or ANY user-defined schema via the generic Annotation (declare tracks, append rows/ranges, read back) — then extend, revise, search and read them. Use when a user wants to upload or ingest data or video to DreamLake, create an annotation (preset or custom schema), add episodes or cameras, revise annotation layers, append time-series/tabular/embedding data, run natural-language search over an annotation, or read the public catalog. Content workflows use the SDK; title and URL changes use the metadata action; visibility and signed-in links use the sharing action. Not for `.dreamrc` dataset visualization (dreamlake-datasets).
-compatibility: Needs the DreamLake CLI (dl) in a local terminal, such as Claude Code or Codex. Without it, use the DreamLake MCP tools instead.
+compatibility: Needs the DreamLake MCP tools or the DreamLake CLI (dl). Before the first DreamLake step, check which works (call whoami; run `command -v dl || ls ~/.local/bin/dl`, `dl auth status` and, in Codex, `env | grep CODEX_SANDBOX`). If a check or a DreamLake command fails, read ../dreamlake-cli/actions/setup.md and give the user its fix before you answer; never just stop. In claude.ai, the Claude app or ChatGPT, use the MCP tools; the CLI runs only on the user's computer.
 ---
 
 # DreamLake annotations

@@ -15,7 +15,7 @@ import {
 } from './sync-skills.mjs';
 
 const LINE =
-  'compatibility: Needs the DreamLake CLI (dl) in a local terminal, such as Claude Code or Codex. Without it, use the DreamLake MCP tools instead.';
+  "compatibility: Needs the DreamLake MCP tools or the DreamLake CLI (dl). Before the first DreamLake step, check which works (call whoami; run `command -v dl || ls ~/.local/bin/dl`, `dl auth status` and, in Codex, `env | grep CODEX_SANDBOX`). If a check or a DreamLake command fails, read ../dreamlake-cli/actions/setup.md and give the user its fix before you answer; never just stop. In claude.ai, the Claude app or ChatGPT, use the MCP tools; the CLI runs only on the user's computer.";
 const CLAUDE = 'plugins/claude/dreamlake';
 const OPENAI = 'plugins/openai/dreamlake';
 
@@ -86,6 +86,12 @@ test('addCompatibility adds the line after description', () => {
   assert.ok(i > 0);
   assert.equal(lines[i + 1], LINE);
   assert.equal(out.split(LINE).length, 2);
+});
+
+test('COMPATIBILITY is safe as a plain YAML value', () => {
+  const value = LINE.slice('compatibility: '.length);
+  assert.doesNotMatch(value, /: |\s#|:$/);
+  assert.doesNotMatch(value, /^[-?:,\[\]{}#&*!|>'"%@`]/);
 });
 
 test('addCompatibility keeps an upstream compatibility', () => {

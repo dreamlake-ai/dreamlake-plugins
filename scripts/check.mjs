@@ -100,6 +100,23 @@ export function parseFrontmatter(text) {
   return fields;
 }
 
+// Top-level frontmatter keys whose unquoted one-line value a YAML parser rejects
+// or misreads (": " or " #" inside it), as Codex and Claude parse SKILL.md.
+export function yamlUnsafeKeys(text) {
+  const lines = text.split('\n');
+  if (lines[0] !== '---') return [];
+  const end = lines.indexOf('---', 1);
+  const out = [];
+  for (const line of lines.slice(1, end < 0 ? 1 : end)) {
+    const m = /^([A-Za-z][\w-]*):\s+(\S.*)$/.exec(line);
+    if (!m) continue;
+    const v = m[2].trim();
+    if (/^["'|>]/.test(v)) continue;
+    if (/: |\s#|:$/.test(v)) out.push(m[1]);
+  }
+  return out;
+}
+
 function trackedFiles(root) {
   if (existsSync(join(root, '.git'))) {
     try {
@@ -200,6 +217,7 @@ export function checkRepo(root, opts = {}) {
       if (!fm.description) add('SKILL_INVALID', `${where} has no description`);
       else if (fm.description.length > 1024) add('SKILL_INVALID', `${where} description is over 1024 characters`);
       if (fm.compatibility && fm.compatibility.length > 500) add('SKILL_INVALID', `${where} compatibility is over 500 characters`);
+      for (const key of yamlUnsafeKeys(readFileSync(md, 'utf8'))) add('SKILL_INVALID', `${where} ${key} is not valid YAML: quote its value`);
     }
   }
   let lock = null;

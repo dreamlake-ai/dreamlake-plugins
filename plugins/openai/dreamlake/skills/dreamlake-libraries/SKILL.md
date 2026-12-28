@@ -1,7 +1,7 @@
 ---
 name: dreamlake-libraries
 description: Publish and consume DreamLake asset libraries — collections of 3D assets (MuJoCo models, URDF robots, meshes, textures, 3D Gaussian splats, any files) searched per asset. Push a directory zero-config with `dl library push`, curate it with one optional dreamlake.yml, render thumbnails and semantic-search embeddings at push time, search libraries for a model ("find me a mug"), inspect a library or one asset without downloading, check whether a local copy is current, pull one asset or the clean source tree byte-identical, and add or remove single assets remotely. Use when a user wants to upload, curate, search, inspect, pull or edit a collection of 3D models, meshes, textures or splats. Not for versioned worlds (dreamlake-scenes) or recordings (dreamlake-datasets).
-compatibility: Needs the DreamLake CLI (dl) in a local terminal, such as Claude Code or Codex. Without it, use the DreamLake MCP tools instead.
+compatibility: Needs the DreamLake MCP tools or the DreamLake CLI (dl). Before the first DreamLake step, check which works (call whoami; run `command -v dl || ls ~/.local/bin/dl`, `dl auth status` and, in Codex, `env | grep CODEX_SANDBOX`). If a check or a DreamLake command fails, read ../dreamlake-cli/actions/setup.md and give the user its fix before you answer; never just stop. In claude.ai, the Claude app or ChatGPT, use the MCP tools; the CLI runs only on the user's computer.
 ---
 
 # DreamLake Asset Libraries

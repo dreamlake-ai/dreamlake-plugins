@@ -9,14 +9,29 @@ You sign in with your DreamLake account (OAuth). The tools act as you and only r
 **Claude Code** (2.1.275 or later):
 
 ```
-/plugin install dreamlake --marketplace dreamlake-ai/dreamlake-plugins
+claude plugin install dreamlake --marketplace dreamlake-ai/dreamlake-plugins
+claude mcp login plugin:dreamlake:dreamlake
 ```
 
-**claude.ai and Claude desktop:** add the marketplace `dreamlake-ai/dreamlake-plugins` in your plugin settings, install DreamLake, then connect it under Connectors. On Team and Enterprise plans, an Owner first adds `https://mcp.dreamlake.ai/mcp` as a custom connector in Organization settings > Connectors.
+**claude.ai and the Claude desktop app:**
+
+1. Open **Plugins** in the sidebar (on some accounts: **Customize**, then **Plugins**).
+2. Click **Add**, then **Add marketplace**, and enter `dreamlake-ai/dreamlake-plugins`.
+3. Add **DreamLake** from that marketplace.
+4. Connect its **DreamLake** connector and sign in.
+
+On Team and Enterprise plans, an Owner first adds `https://mcp.dreamlake.ai/mcp` as a custom connector in Organization settings > Connectors.
 
 ## The DreamLake CLI in Claude Code
 
-The plugin includes the DreamLake skills. The first time a task needs the CLI, Claude Code installs `dl` with the official script and runs `dl auth login`, which opens your browser once.
+The skills also run the DreamLake CLI (`dl`). If it is missing, Claude offers to install it and starts the sign-in for you. To do it yourself:
+
+```
+curl -fsSL https://dl.dreamlake.ai/install.sh | bash
+dl login
+```
+
+Something not working? Ask Claude: "Set up DreamLake." Full guide: [docs.dreamlake.ai/plugin](https://docs.dreamlake.ai/plugin).
 
 ## Set up before?
 

@@ -20,7 +20,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const SOURCE_REPO = 'dreamlake-ai/dreamlake-skills';
 export const COMPATIBILITY =
-  'Needs the DreamLake CLI (dl) in a local terminal, such as Claude Code or Codex. Without it, use the DreamLake MCP tools instead.';
+  "Needs the DreamLake MCP tools or the DreamLake CLI (dl). Before the first DreamLake step, check which works (call whoami; run `command -v dl || ls ~/.local/bin/dl`, `dl auth status` and, in Codex, `env | grep CODEX_SANDBOX`). If a check or a DreamLake command fails, read ../dreamlake-cli/actions/setup.md and give the user its fix before you answer; never just stop. In claude.ai, the Claude app or ChatGPT, use the MCP tools; the CLI runs only on the user's computer.";
 const SKILL_DIRS = ['plugins/claude/dreamlake/skills', 'plugins/openai/dreamlake/skills'];
 const MANIFESTS = ['plugins/claude/dreamlake/.claude-plugin/plugin.json', 'plugins/openai/dreamlake/.codex-plugin/plugin.json'];
 const LOCK = 'skills.lock.json';
