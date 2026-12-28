@@ -7,7 +7,7 @@
     {
       "name": "dreamlake",
       "displayName": "DreamLake",
-      "description": "Use DreamLake from chat: search and edit Memos, find past agent sessions by meaning, and work with Projects, datasets, artifacts and workflows.",
+      "description": "Use DreamLake from Claude: search and edit Memos, find past agent sessions by meaning, and work with Projects, datasets, artifacts and workflows. In Claude Code, skills also drive the DreamLake CLI.",
       "category": "productivity",
       "source": "./plugins/claude/dreamlake",
       "homepage": "https://dreamlake.ai"

@@ -1,0 +1,31 @@
+{
+  "name": "dreamlake",
+  "version": "1.0.0",
+  "description": "Use DreamLake from ChatGPT and Codex: search and edit Memos, find past agent sessions by meaning, and work with Projects, datasets, artifacts and workflows. In Codex, skills also drive the DreamLake CLI.",
+  "author": { "name": "DreamLake", "url": "https://dreamlake.ai" },
+  "homepage": "https://dreamlake.ai",
+  "repository": "https://github.com/dreamlake-ai/dreamlake-plugins",
+  "keywords": ["dreamlake", "physical-ai", "robotics", "research", "memos", "datasets"],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "DreamLake",
+    "shortDescription": "Research automation for robots",
+    "longDescription": "DreamLake is research automation for physical AI. Connect it to read and edit your Memos, search past Claude and Codex sessions by meaning, and browse Projects, datasets, artifacts, bundles and workflows. In Codex, the bundled skills also drive the DreamLake CLI. Tools act as your DreamLake account and only reach what you can.",
+    "developerName": "DreamLake",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://dreamlake.ai",
+    "defaultPrompt": [
+      "Summarize my latest memos",
+      "Find my past session about camera calibration",
+      "List my projects"
+    ],
+    "composerIcon": "./assets/composer-icon.svg",
+    "composerIconDark": "./assets/composer-icon-dark.svg",
+    "logo": "./assets/logo.png",
+    "screenshots": [],
+    "brandColor": "#23aaff",
+    "brandColorDark": "#23aaff"
+  }
+}

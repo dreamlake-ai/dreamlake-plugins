@@ -1,0 +1,12 @@
+{
+  "name": "dreamlake",
+  "interface": { "displayName": "DreamLake" },
+  "plugins": [
+    {
+      "name": "dreamlake",
+      "source": { "source": "local", "path": "./plugins/openai/dreamlake" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
