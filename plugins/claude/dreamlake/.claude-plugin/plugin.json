@@ -1,11 +1,10 @@
 {
   "name": "dreamlake",
   "displayName": "DreamLake",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Use DreamLake from Claude: search and edit Memos, find past agent sessions by meaning, and work with Projects, datasets, artifacts and workflows. In Claude Code, skills also drive the DreamLake CLI.",
   "author": { "name": "DreamLake", "url": "https://dreamlake.ai" },
   "homepage": "https://dreamlake.ai",
   "repository": "https://github.com/dreamlake-ai/dreamlake-plugins",
-  "keywords": ["dreamlake", "physical-ai", "robotics", "research", "memos", "datasets"],
-  "icon": "./assets/logo.png"
+  "keywords": ["dreamlake", "physical-ai", "robotics", "research", "memos", "datasets"]
 }

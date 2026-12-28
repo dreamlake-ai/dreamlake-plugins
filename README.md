@@ -18,6 +18,8 @@
 1. In your plugin settings, add the marketplace `dreamlake-ai/dreamlake-plugins`.
 2. Install DreamLake, then connect it under Connectors.
 
+On Team and Enterprise plans, an Owner first adds `https://mcp.dreamlake.ai/mcp` as a custom connector in Organization settings > Connectors.
+
 **Claude Code**
 
 ```

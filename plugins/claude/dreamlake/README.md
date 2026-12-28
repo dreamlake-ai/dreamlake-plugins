@@ -12,7 +12,7 @@ You sign in with your DreamLake account (OAuth). The tools act as you and only r
 /plugin install dreamlake --marketplace dreamlake-ai/dreamlake-plugins
 ```
 
-**claude.ai and Claude desktop:** add the marketplace `dreamlake-ai/dreamlake-plugins` in your plugin settings, install DreamLake, then connect it under Connectors.
+**claude.ai and Claude desktop:** add the marketplace `dreamlake-ai/dreamlake-plugins` in your plugin settings, install DreamLake, then connect it under Connectors. On Team and Enterprise plans, an Owner first adds `https://mcp.dreamlake.ai/mcp` as a custom connector in Organization settings > Connectors.
 
 ## The DreamLake CLI in Claude Code
 

@@ -1,6 +1,6 @@
 {
   "name": "dreamlake",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Use DreamLake from ChatGPT and Codex: search and edit Memos, find past agent sessions by meaning, and work with Projects, datasets, artifacts and workflows. In Codex, skills also drive the DreamLake CLI.",
   "author": { "name": "DreamLake", "url": "https://dreamlake.ai" },
   "homepage": "https://dreamlake.ai",

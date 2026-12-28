@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Regenerates brand/logo.png and the README wordmarks, then copies the four
-# plugin assets into both vendor folders. Needs Google Chrome and ImageMagick.
+# plugin assets into the vendor folders. Needs Google Chrome and ImageMagick.
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -37,11 +37,11 @@ for theme in light dark; do
   magick "$work/wordmark-$theme.png" -trim +repage "$here/wordmark-$theme.png"
 done
 
-# 3. Plugin assets, identical in both vendor folders.
-for vendor in claude openai; do
-  dest="$root/plugins/$vendor/dreamlake/assets"
-  mkdir -p "$dest"
-  rm -f "$dest"/*
-  cp "$here/logo.svg" "$here/logo.png" "$here/composer-icon.svg" "$here/composer-icon-dark.svg" "$dest/"
-done
-echo "rendered: brand/logo.png brand/wordmark-light.png brand/wordmark-dark.png; synced plugins/*/dreamlake/assets"
+# 3. Plugin assets: all four for OpenAI; for Claude only the logo, at the
+# .claude-plugin/icon.png path Anthropic uses (claude.ai rejects an `icon` field).
+dest="$root/plugins/openai/dreamlake/assets"
+mkdir -p "$dest"
+rm -f "$dest"/*
+cp "$here/logo.svg" "$here/logo.png" "$here/composer-icon.svg" "$here/composer-icon-dark.svg" "$dest/"
+cp "$here/logo.png" "$root/plugins/claude/dreamlake/.claude-plugin/icon.png"
+echo "rendered: brand/logo.png brand/wordmark-light.png brand/wordmark-dark.png; synced plugin assets"

@@ -97,7 +97,7 @@ test('NAME_MISMATCH', (t) => {
 test('VERSION_MISMATCH', (t) => {
   const root = copyRepo(t);
   editJson(root, OPENAI_MANIFEST, (j) => {
-    j.version = '1.0.1';
+    j.version = j.version.replace(/\d+$/, (n) => String(Number(n) + 1));
   });
   assert.deepEqual(codes(root), ['VERSION_MISMATCH']);
 });
@@ -164,6 +164,32 @@ test('FORBIDDEN_COMPONENT', (t) => {
   assert.deepEqual(codes(root), ['FORBIDDEN_COMPONENT']);
 });
 
+test('claude icon differs from the brand logo', (t) => {
+  const root = copyRepo(t);
+  write(root, `${CLAUDE}/.claude-plugin/icon.png`, 'not the logo');
+  assert.deepEqual(codes(root), ['ASSET_MISMATCH']);
+});
+
+test('claude icon is missing', (t) => {
+  const root = copyRepo(t);
+  rmSync(join(root, CLAUDE, '.claude-plugin/icon.png'), { force: true });
+  assert.deepEqual(codes(root), ['ASSET_MISMATCH']);
+});
+
+test('claude plugin has no assets folder', (t) => {
+  const root = copyRepo(t);
+  write(root, `${CLAUDE}/assets/logo.svg`, '<svg/>\n');
+  assert.deepEqual(codes(root), ['FORBIDDEN_COMPONENT']);
+});
+
+test('UNSUPPORTED_FIELD', (t) => {
+  const root = copyRepo(t);
+  editJson(root, CLAUDE_MANIFEST, (j) => {
+    j.icon = './README.md';
+  });
+  assert.deepEqual(codes(root), ['UNSUPPORTED_FIELD']);
+});
+
 test('SECRET_LIKE', (t) => {
   const root = copyRepo(t);
   const token = 'Bearer ' + 'eyJhbGciOiJIUzI1NiJ9' + '.e30.x';
@@ -190,7 +216,7 @@ test('VERSION_NOT_BUMPED', (t) => {
 
   for (const m of [CLAUDE_MANIFEST, OPENAI_MANIFEST]) {
     editJson(root, m, (j) => {
-      j.version = '1.0.1';
+      j.version = j.version.replace(/\d+$/, (n) => String(Number(n) + 1));
     });
   }
   git('commit', '-qam', 'bump');
