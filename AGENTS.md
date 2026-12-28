@@ -1,0 +1,15 @@
+# Maintaining dreamlake-plugins
+
+The DreamLake plugin marketplace: Claude reads `.claude-plugin/` and `plugins/claude/`, ChatGPT and Codex read `.agents/plugins/` and `plugins/openai/`.
+
+## Rules
+
+- Never rename the plugin `dreamlake`; change `displayName` instead.
+- Any change under `plugins/` bumps `version` in both manifests, to the same value.
+- Never hand-edit `skills/` or `skills.lock.json`. Run `node scripts/sync-skills.mjs`; the `sync-skills` job does this every 6 hours.
+- Sync PRs merge themselves when `validate` passes, so `main` must keep requiring the `validate` check.
+- Edit icons only in `brand/`, then run `brand/render.sh`.
+- No hooks, `bin/`, agents, commands, `.app.json` or secrets in a plugin.
+- Each vendor folder names only its own apps in its copy.
+- Before a PR, run `node --test scripts/*.test.mjs`, `node scripts/check.mjs`, `claude plugin validate . --strict` and `claude plugin validate plugins/claude/dreamlake --strict`.
+- Test on every surface (claude.ai, Claude desktop, Claude Code, ChatGPT web and desktop, Codex) before announcing a change.
