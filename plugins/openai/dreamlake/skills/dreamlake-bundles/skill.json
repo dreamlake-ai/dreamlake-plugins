@@ -1,0 +1,21 @@
+{
+  "name": "dreamlake-bundles",
+  "description": "Initialize, author, remix, validate and publish DreamLake bundles for models, scenes, sensors, backends and tasks. Find and pin entries, restore locked projects, and test Python authoring source and staged releases.",
+  "requires": [
+    "dreamlake-cli"
+  ],
+  "docs": [
+    "https://docs.dreamlake.ai/bundles",
+    "https://docs.dreamlake.ai/bundles/use",
+    "https://docs.dreamlake.ai/bundles/publish",
+    "https://docs.dreamlake.ai/bundles/cookbook",
+    "https://docs.dreamlake.ai/bundles/develop",
+    "https://docs.dreamlake.ai/bundles/security",
+    "https://docs.dreamlake.ai/bundles/migration",
+    "https://docs.dreamlake.ai/bundles/find-assets",
+    "https://docs.dreamlake.ai/bundles/reference",
+    "https://cli.dreamlake.ai/bundles/lifecycle",
+    "https://cli.dreamlake.ai/bundles/reference"
+  ],
+  "tools": null
+}

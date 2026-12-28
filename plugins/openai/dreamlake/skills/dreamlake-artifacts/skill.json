@@ -1,0 +1,20 @@
+{
+  "name": "dreamlake-artifacts",
+  "description": "Author, publish, version and manage DreamLake artifacts, including static sites; design interactive interfaces with Vike, React, TypeScript and DreamLake UIKit by default. Excludes Source-owned visualizations, hosted-page generation and Memo editing.",
+  "requires": [
+    "dreamlake-cli"
+  ],
+  "docs": [
+    "https://docs.dreamlake.ai/artifacts",
+    "https://docs.dreamlake.ai/workspaces",
+    "https://cli.dreamlake.ai/artifacts",
+    "https://cli.dreamlake.ai/projects",
+    "https://cli.dreamlake.ai/sessions",
+    "https://viz.dreamlake.ai/",
+    "https://viz.dreamlake.ai/components/episode-line-chart",
+    "https://viz.dreamlake.ai/components/parallel-coordinates",
+    "https://viz.dreamlake.ai/components/episode-timeline",
+    "https://viz.dreamlake.ai/components/staging"
+  ],
+  "tools": null
+}

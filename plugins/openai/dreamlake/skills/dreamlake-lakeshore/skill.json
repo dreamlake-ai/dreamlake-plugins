@@ -1,0 +1,36 @@
+{
+  "name": "dreamlake-lakeshore",
+  "description": "Run Python functions or sandboxes on remote GPUs with DreamLake data, and operate the compute: connect Lakeshore, enroll and inspect hosts and sessions, read Slurm and external jobs, provision machines via a user-configured launch server, Infrastructure Stacks, AWS, and CI/CD GitHub Actions runners.",
+  "requires": [
+    "dreamlake-cli",
+    "dreamlake-memos",
+    "dreamlake-ripple"
+  ],
+  "docs": [
+    "https://cli.dreamlake.ai/lakeshore",
+    "https://cli.dreamlake.ai/host-enrollment",
+    "https://cli.dreamlake.ai/sessions",
+    "https://cli.dreamlake.ai/runs",
+    "https://cli.dreamlake.ai/jobs",
+    "https://cli.dreamlake.ai/queues",
+    "https://cli.dreamlake.ai/providers",
+    "https://cli.dreamlake.ai/providers/kubernetes",
+    "https://cli.dreamlake.ai/cicd",
+    "https://cli.dreamlake.ai/service-accounts",
+    "https://cli.dreamlake.ai/infrastructure",
+    "https://cli.dreamlake.ai/connect-aws",
+    "https://cli.dreamlake.ai/skills",
+    "https://docs.dreamlake.ai/lakeshore/hosts/enroll",
+    "https://docs.dreamlake.ai/infrastructure-stacks",
+    "https://docs.dreamlake.ai/lakeshore/hosts/browser-terminal",
+    "https://docs.dreamlake.ai/lakeshore/hosts/nymph-permissions",
+    "https://docs.dreamlake.ai/lakeshore/cicd",
+    "https://docs.dreamlake.ai/lakeshore/setup",
+    "https://docs.dreamlake.ai/lakeshore/function-runs",
+    "https://docs.dreamlake.ai/lakeshore/python-api",
+    "https://docs.dreamlake.ai/lakeshore/sandboxes",
+    "https://docs.dreamlake.ai/lakeshore/own-images",
+    "https://docs.dreamlake.ai/lakeshore/secrets"
+  ],
+  "tools": null
+}

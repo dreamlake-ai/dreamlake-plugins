@@ -1,0 +1,29 @@
+{
+  "source": "dreamlake-ai/dreamlake-skills",
+  "tag": "v2026.12.28",
+  "sha256": "fbfac084eadb085e65ceb919e080eedcd34102511ba1020eb69369dd841b3602",
+  "skills": [
+    "dreamlake-agents",
+    "dreamlake-annotations",
+    "dreamlake-artifacts",
+    "dreamlake-bundles",
+    "dreamlake-cli",
+    "dreamlake-datasets",
+    "dreamlake-experiments",
+    "dreamlake-harbor",
+    "dreamlake-lakeshore",
+    "dreamlake-libraries",
+    "dreamlake-links",
+    "dreamlake-memos",
+    "dreamlake-ripple",
+    "dreamlake-runbooks",
+    "dreamlake-scenes",
+    "dreamlake-session-archives",
+    "dreamlake-tasks",
+    "dreamlake-workflows",
+    "launch-claude-remote",
+    "launch-codex-chat",
+    "sim-to-mcap",
+    "video-labeling-workflow"
+  ]
+}
