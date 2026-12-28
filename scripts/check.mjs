@@ -9,16 +9,20 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const NAME = 'dreamlake';
 const MCP = { mcpServers: { dreamlake: { type: 'http', url: 'https://mcp.dreamlake.ai/mcp' } } };
 const ASSETS = ['logo.svg', 'logo.png', 'composer-icon.svg', 'composer-icon-dark.svg'];
+// claude.ai strips `icon` (and the other directory-only fields) from a
+// marketplace plugin with a warning, so the Claude plugin has no assets/ and
+// uses Anthropic's file convention instead: .claude-plugin/icon.png.
+const CLAUDE_ICON = '.claude-plugin/icon.png';
 const VENDORS = {
-  claude: { dir: 'plugins/claude/dreamlake', manifestDir: '.claude-plugin' },
-  openai: { dir: 'plugins/openai/dreamlake', manifestDir: '.codex-plugin' },
+  claude: { dir: 'plugins/claude/dreamlake', manifestDir: '.claude-plugin', entries: ['.mcp.json', 'skills', 'README.md'] },
+  openai: { dir: 'plugins/openai/dreamlake', manifestDir: '.codex-plugin', entries: ['.mcp.json', 'assets', 'skills', 'README.md'] },
 };
+const CLAUDE_UNSUPPORTED = ['icon', 'documentationUrl', 'supportUrl', 'privacyPolicyUrl', 'termsOfServiceUrl'];
 const MANIFESTS = {
   claude: 'plugins/claude/dreamlake/.claude-plugin/plugin.json',
   openai: 'plugins/openai/dreamlake/.codex-plugin/plugin.json',
 };
 const MARKETS = { claude: '.claude-plugin/marketplace.json', openai: '.agents/plugins/marketplace.json' };
-const ALLOWED_ENTRIES = ['.mcp.json', 'assets', 'skills', 'README.md'];
 const IGNORED_ENTRIES = new Set(['.DS_Store']);
 const FRONTMATTER_KEYS = new Set(['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools']);
 const INTERFACE_FIELDS = [
@@ -150,18 +154,21 @@ export function checkRepo(root, opts = {}) {
     if (JSON.stringify(parsed) !== JSON.stringify(MCP)) add('MCP_INVALID', `.mcp.json must be exactly ${JSON.stringify(MCP)}`);
   }
 
-  // Assets: both vendor copies equal brand/.
-  for (const v of Object.values(VENDORS)) {
-    const dir = join(root, v.dir, 'assets');
-    const files = listFiles(dir);
-    if (files.join(',') !== [...ASSETS].sort().join(',')) add('ASSET_MISMATCH', `${v.dir}/assets must hold exactly ${ASSETS.join(', ')}`);
-    for (const f of ASSETS) {
-      const a = join(root, 'brand', f);
-      const b = join(dir, f);
-      if (!existsSync(a) || !existsSync(b) || !readFileSync(a).equals(readFileSync(b))) {
-        add('ASSET_MISMATCH', `${v.dir}/assets/${f} differs from brand/${f}`);
-      }
-    }
+  // Assets: brand/ copies. OpenAI gets all four, Claude gets the logo as its icon.
+  const sameAsBrand = (brandFile, rel) => {
+    const a = join(root, 'brand', brandFile);
+    const b = join(root, rel);
+    return existsSync(a) && existsSync(b) && readFileSync(a).equals(readFileSync(b));
+  };
+  const assetsDir = `${VENDORS.openai.dir}/assets`;
+  if (listFiles(join(root, assetsDir)).join(',') !== [...ASSETS].sort().join(',')) {
+    add('ASSET_MISMATCH', `${assetsDir} must hold exactly ${ASSETS.join(', ')}`);
+  }
+  for (const f of ASSETS) {
+    if (!sameAsBrand(f, `${assetsDir}/${f}`)) add('ASSET_MISMATCH', `${assetsDir}/${f} differs from brand/${f}`);
+  }
+  if (!sameAsBrand('logo.png', `${VENDORS.claude.dir}/${CLAUDE_ICON}`)) {
+    add('ASSET_MISMATCH', `${VENDORS.claude.dir}/${CLAUDE_ICON} differs from brand/logo.png`);
   }
 
   // Skills: identical copies, valid frontmatter, matching lock.
@@ -222,7 +229,7 @@ export function checkRepo(root, opts = {}) {
     for (const entry of readdirSync(dir)) {
       if (IGNORED_ENTRIES.has(entry)) continue;
       if (otherManifests.includes(entry)) add('CROSS_VENDOR_FILE', `${v.dir}/${entry} belongs to another vendor`);
-      else if (entry !== v.manifestDir && !ALLOWED_ENTRIES.includes(entry)) add('FORBIDDEN_COMPONENT', `${v.dir}/${entry} is not allowed`);
+      else if (entry !== v.manifestDir && !v.entries.includes(entry)) add('FORBIDDEN_COMPONENT', `${v.dir}/${entry} is not allowed`);
     }
   }
 
@@ -261,9 +268,12 @@ export function checkRepo(root, opts = {}) {
     }
   }
 
+  // Fields claude.ai strips from a marketplace plugin with a warning.
+  const unsupported = CLAUDE_UNSUPPORTED.filter((k) => cm && k in cm);
+  if (unsupported.length) add('UNSUPPORTED_FIELD', `${MANIFESTS.claude} must not set ${unsupported.join(', ')}: claude.ai strips them with a warning`);
+
   // Paths referenced by the manifests.
   const refs = [
-    [VENDORS.claude.dir, 'icon', cm?.icon],
     [VENDORS.openai.dir, 'mcpServers', om?.mcpServers],
     [VENDORS.openai.dir, 'skills', om?.skills],
     [VENDORS.openai.dir, 'interface.logo', iface?.logo],

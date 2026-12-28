@@ -8,7 +8,8 @@ The DreamLake plugin marketplace: Claude reads `.claude-plugin/` and `plugins/cl
 - Any change under `plugins/` bumps `version` in both manifests, to the same value.
 - Never hand-edit `skills/` or `skills.lock.json`. Run `node scripts/sync-skills.mjs`; the `sync-skills` job does this every 6 hours.
 - Sync PRs merge themselves when `validate` passes, so `main` must keep requiring the `validate` check.
-- Edit icons only in `brand/`, then run `brand/render.sh`.
+- Edit icons only in `brand/`, then run `brand/render.sh`. The Claude plugin's icon is the file `.claude-plugin/icon.png`.
+- The Claude manifest takes no `icon`, `documentationUrl`, `supportUrl`, `privacyPolicyUrl` or `termsOfServiceUrl`: claude.ai strips them with a warning.
 - No hooks, `bin/`, agents, commands, `.app.json` or secrets in a plugin.
 - Each vendor folder names only its own apps in its copy.
 - Before a PR, run `node --test scripts/*.test.mjs`, `node scripts/check.mjs`, `claude plugin validate . --strict` and `claude plugin validate plugins/claude/dreamlake --strict`.
