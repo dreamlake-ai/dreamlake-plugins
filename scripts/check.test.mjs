@@ -199,6 +199,49 @@ test('UNSUPPORTED_FIELD', (t) => {
   assert.deepEqual(codes(root), ['UNSUPPORTED_FIELD']);
 });
 
+test('LICENSE_MISSING when the root LICENSE is gone', (t) => {
+  const root = copyRepo(t);
+  rmSync(join(root, 'LICENSE'));
+  assert.deepEqual(codes(root), ['LICENSE_MISSING']);
+});
+
+test('LICENSE_MISSING when the OpenAI manifest names no license', (t) => {
+  const root = copyRepo(t);
+  editJson(root, OPENAI_MANIFEST, (j) => {
+    delete j.license;
+  });
+  assert.deepEqual(codes(root), ['LICENSE_MISSING']);
+});
+
+test('PRIVACY_MISSING when a plugin README has no Privacy link', (t) => {
+  const root = copyRepo(t);
+  const path = join(root, CLAUDE, 'README.md');
+  writeFileSync(path, readFileSync(path, 'utf8').replaceAll('[Privacy](', '[Data]('));
+  assert.deepEqual(codes(root), ['PRIVACY_MISSING']);
+});
+
+test('PRIVACY_MISSING when PRIVACY.md is gone', (t) => {
+  const root = copyRepo(t);
+  rmSync(join(root, 'PRIVACY.md'));
+  assert.deepEqual(codes(root), ['PRIVACY_MISSING']);
+});
+
+test('FIELD_MISSING when a listing URL the review needs is gone', (t) => {
+  const root = copyRepo(t);
+  editJson(root, OPENAI_MANIFEST, (j) => {
+    delete j.interface.privacyPolicyURL;
+  });
+  assert.deepEqual(codes(root), ['FIELD_MISSING']);
+});
+
+test('URL_INVALID when a listing URL is not plain https', (t) => {
+  const root = copyRepo(t);
+  editJson(root, OPENAI_MANIFEST, (j) => {
+    j.interface.supportURL = 'http://github.com/dreamlake-ai/dreamlake-plugins/issues';
+  });
+  assert.deepEqual(codes(root), ['URL_INVALID']);
+});
+
 test('SECRET_LIKE', (t) => {
   const root = copyRepo(t);
   const token = 'Bearer ' + 'eyJhbGciOiJIUzI1NiJ9' + '.e30.x';

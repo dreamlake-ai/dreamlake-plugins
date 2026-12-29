@@ -33,12 +33,19 @@ const INTERFACE_FIELDS = [
   'category',
   'capabilities',
   'websiteURL',
+  'supportURL',
+  'privacyPolicyURL',
   'defaultPrompt',
   'composerIcon',
   'composerIconDark',
   'logo',
   'brandColor',
 ];
+// OpenAI review: HTTPS, no embedded credentials, at most 1024 characters.
+const LISTING_URLS = ['websiteURL', 'supportURL', 'privacyPolicyURL', 'termsOfServiceURL'];
+// Claude's directory warns without a 'Privacy' link in the plugin README (the
+// manifest can't carry privacyPolicyUrl, see CLAUDE_UNSUPPORTED).
+const PRIVACY_LINK = '[Privacy](https://github.com/dreamlake-ai/dreamlake-plugins/blob/main/PRIVACY.md)';
 const SECRETS = [
   /Bearer\s+[A-Za-z0-9._-]{10,}/,
   /\bsk-[A-Za-z0-9]{20,}/,
@@ -284,6 +291,26 @@ export function checkRepo(root, opts = {}) {
     for (const f of ['displayName', 'shortDescription']) {
       if (typeof iface?.[f] === 'string' && iface[f].length > 30) add('TEXT_TOO_LONG', `interface.${f} is over 30 characters`);
     }
+    for (const f of LISTING_URLS) {
+      const value = iface?.[f];
+      if (value === undefined) continue;
+      if (typeof value !== 'string' || value.length > 1024 || !/^https:\/\/[^\s/@]+(\/\S*)?$/.test(value)) {
+        add('URL_INVALID', `interface.${f} must be an https URL without credentials, at most 1024 characters`);
+      }
+    }
+  }
+
+  // Directory listings: Claude blocks a plugin without a license, OpenAI reads
+  // `license` from the manifest, and both want a privacy policy.
+  if (!existsSync(join(root, 'LICENSE')) || (om && !(typeof om.license === 'string' && om.license))) {
+    add('LICENSE_MISSING', 'the repository needs a root LICENSE and the OpenAI manifest a `license`');
+  }
+  const noPrivacyLink = Object.values(VENDORS).filter((v) => {
+    const readme = join(root, v.dir, 'README.md');
+    return !existsSync(readme) || !readFileSync(readme, 'utf8').includes(PRIVACY_LINK);
+  });
+  if (!existsSync(join(root, 'PRIVACY.md')) || noPrivacyLink.length) {
+    add('PRIVACY_MISSING', `PRIVACY.md must exist and each plugin README must contain ${PRIVACY_LINK}`);
   }
 
   // Fields claude.ai strips from a marketplace plugin with a warning.
