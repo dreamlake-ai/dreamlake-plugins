@@ -22,8 +22,8 @@ claude mcp login plugin:dreamlake:dreamlake
 
 **claude.ai and the Claude desktop app**
 
-1. Open **Plugins** in the sidebar (on some accounts: **Customize**, then **Plugins**).
-2. Click **Add**, then **Add marketplace**, and enter `dreamlake-ai/dreamlake-plugins`.
+1. Click **Plugins** in the sidebar.
+2. Click **Add**, choose **Add marketplace**, and enter `dreamlake-ai/dreamlake-plugins`.
 3. Add **DreamLake** from that marketplace.
 4. Connect its **DreamLake** connector and sign in.
 
