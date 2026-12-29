@@ -42,20 +42,28 @@ jobs:
         run: |
           set -euo pipefail
           branch="sync/skills-$TAG"
-          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
-            echo "$branch already exists on origin; nothing to do."
+          # The sync is handled once its branch has a PR, open, merged or closed.
+          # A branch without one was pushed by a run that could not open the PR,
+          # so try again instead of reporting success.
+          pr="$(gh pr list --head "$branch" --state all --json number --jq '.[0].number // empty')"
+          if [ -n "$pr" ]; then
+            echo "$branch already has PR #$pr; nothing to do."
             exit 0
           fi
 
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
-          git add -A
-          git commit -m "Sync skills to $TAG"
-          git push origin "HEAD:refs/heads/$branch"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "$branch exists without a PR; opening one."
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
+            git add -A
+            git commit -m "Sync skills to $TAG"
+            git push origin "HEAD:refs/heads/$branch"
+          fi
 
           if ! gh pr create --base main --head "$branch" --title "Sync skills to $TAG" \
             --body "Automated: dreamlake-skills $TAG (sha256 $SHA256). Merges itself when validate passes."; then
-            echo "::error::Pushed $branch but could not open a PR. Allow GitHub Actions to create pull requests, or open one from $branch by hand."
+            echo "::error::Could not open a PR from $branch. GitHub Actions must be allowed to create pull requests in the organization's and this repository's Actions settings. Until then, open one from $branch by hand; each run tries again."
             exit 1
           fi
 
