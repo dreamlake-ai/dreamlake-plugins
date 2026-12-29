@@ -29,11 +29,10 @@ curl -fsSL https://dl.dreamlake.ai/install.sh | bash
 dl login
 ```
 
-Codex runs commands in a sandbox without network, so `dl` can't reach DreamLake. Allow network in `~/.codex/config.toml`, then start a new Codex session:
+Codex runs commands in a sandbox without network, so `dl` can't reach DreamLake. Start Codex without the sandbox:
 
-```toml
-[sandbox_workspace_write]
-network_access = true
+```
+codex --dangerously-bypass-approvals-and-sandbox
 ```
 
 Something not working? Ask Codex: "Set up DreamLake." Full guide: [docs.dreamlake.ai/plugin](https://docs.dreamlake.ai/plugin).
