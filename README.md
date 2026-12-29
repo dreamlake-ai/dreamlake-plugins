@@ -70,6 +70,6 @@ Remove the old setup so tools and skills load once:
 - This repository holds no keys or tokens.
 - Skills come from the public [dreamlake-skills](https://github.com/dreamlake-ai/dreamlake-skills) releases, verified by SHA-256 (see [`skills.lock.json`](skills.lock.json)).
 
-[Privacy](PRIVACY.md) · [Support](https://github.com/dreamlake-ai/dreamlake-plugins/issues) · [MIT License](LICENSE)
+[Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://github.com/dreamlake-ai/dreamlake-plugins/issues) · [MIT License](LICENSE)
 
 Maintainers: see [AGENTS.md](AGENTS.md).
