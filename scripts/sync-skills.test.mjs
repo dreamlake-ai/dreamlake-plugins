@@ -159,6 +159,16 @@ test('the same release is a no-op', (t) => {
   assert.equal(version(root, `${OPENAI}/.codex-plugin/plugin.json`), '1.0.1');
 });
 
+test('skills that start sessions with permission prompts off stay out', (t) => {
+  const root = makeRepo(t);
+  const skills = { a: skillText('a'), 'launch-claude-remote': skillText('launch-claude-remote'), 'launch-codex-chat': skillText('launch-codex-chat') };
+  const result = applyRelease(root, { dir: makeRelease(t, skills), tag: 'v1', sha256: 'aa11' });
+
+  assert.deepEqual(result.skills, ['a']);
+  for (const vendor of [CLAUDE, OPENAI]) assert.deepEqual(readdirSync(join(root, vendor, 'skills')), ['a']);
+  assert.deepEqual(JSON.parse(readFileSync(join(root, 'skills.lock.json'), 'utf8')).skills, ['a']);
+});
+
 test('a catalog skill without a folder fails', (t) => {
   const root = makeRepo(t);
   applyRelease(root, { dir: makeRelease(t, { a: skillText('a') }), tag: 'v1', sha256: 'aa11' });

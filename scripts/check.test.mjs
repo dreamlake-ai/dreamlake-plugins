@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -203,6 +203,38 @@ test('LICENSE_MISSING when the root LICENSE is gone', (t) => {
   const root = copyRepo(t);
   rmSync(join(root, 'LICENSE'));
   assert.deepEqual(codes(root), ['LICENSE_MISSING']);
+});
+
+// Writes the same file into both skills/ copies so SKILLS_MISMATCH stays quiet.
+function writeBoth(root, rel, text) {
+  for (const vendor of [CLAUDE, OPENAI]) write(root, `${vendor}/skills/${rel}`, text);
+}
+
+test('EXCLUDED_SKILL when a full-access launch skill is in the plugins', (t) => {
+  const root = copyRepo(t);
+  writeBoth(root, 'launch-codex-chat/SKILL.md', '---\nname: launch-codex-chat\ndescription: Starts Codex.\n---\n');
+  editJson(root, 'skills.lock.json', (j) => {
+    j.skills = [...j.skills, 'launch-codex-chat'].sort();
+  });
+  assert.deepEqual(codes(root), ['EXCLUDED_SKILL']);
+});
+
+test('DIRECTORY_LIMIT when a text file is over 256 KiB', (t) => {
+  const root = copyRepo(t);
+  writeBoth(root, 'dreamlake-memos/reference/big.md', 'x'.repeat(256 * 1024 + 1));
+  assert.deepEqual(codes(root), ['DIRECTORY_LIMIT']);
+});
+
+test('DIRECTORY_LIMIT when the Claude plugin has more than 512 files', (t) => {
+  const root = copyRepo(t);
+  for (let i = 0; i < 513; i++) writeBoth(root, `dreamlake-memos/many/${i}.md`, 'x\n');
+  assert.deepEqual(codes(root), ['DIRECTORY_LIMIT']);
+});
+
+test('DIRECTORY_LIMIT when the Claude plugin holds a symlink', (t) => {
+  const root = copyRepo(t);
+  for (const vendor of [CLAUDE, OPENAI]) symlinkSync('SKILL.md', join(root, vendor, 'skills/dreamlake-memos/link.md'));
+  assert.deepEqual(codes(root), ['DIRECTORY_LIMIT']);
 });
 
 test('LICENSE_MISSING when the OpenAI manifest names no license', (t) => {

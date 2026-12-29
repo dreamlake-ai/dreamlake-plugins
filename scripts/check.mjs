@@ -6,7 +6,13 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+import { EXCLUDED_SKILLS } from './sync-skills.mjs';
+
 const NAME = 'dreamlake';
+// Claude's directory holds a plugin for a reviewer above these limits.
+const CLAUDE_MAX_FILES = 512;
+const CLAUDE_MAX_TEXT_BYTES = 256 * 1024;
+const IMAGE = /\.(png|jpe?g|gif|webp|avif|bmp|ico|svg)$/i;
 const MCP = { mcpServers: { dreamlake: { type: 'http', url: 'https://mcp.dreamlake.ai/mcp' } } };
 const ASSETS = ['logo.svg', 'logo.png', 'composer-icon.svg', 'composer-icon-dark.svg'];
 // claude.ai strips `icon` (and the other directory-only fields) from a
@@ -242,6 +248,26 @@ export function checkRepo(root, opts = {}) {
     JSON.stringify(lock.skills) !== JSON.stringify(skillNames)
   ) {
     add('LOCK_MISMATCH', 'skills.lock.json must name the source, tag, sha256 and exactly the skill folders');
+  }
+  const excluded = skillNames.filter((n) => EXCLUDED_SKILLS.includes(n));
+  if (excluded.length) add('EXCLUDED_SKILL', `${excluded.join(', ')} must stay out of the plugins (EXCLUDED_SKILLS in sync-skills.mjs)`);
+
+  // Claude directory holds: too many files, a large non-image file, or a symlink.
+  const claudeDir = join(root, VENDORS.claude.dir);
+  const claudeFiles = [];
+  const walkClaude = (d, rel) => {
+    for (const e of readdirSync(d, { withFileTypes: true })) {
+      if (IGNORED_ENTRIES.has(e.name)) continue;
+      const r = rel ? `${rel}/${e.name}` : e.name;
+      if (e.isSymbolicLink()) add('DIRECTORY_LIMIT', `${VENDORS.claude.dir}/${r} is a symlink`);
+      else if (e.isDirectory()) walkClaude(join(d, e.name), r);
+      else claudeFiles.push(r);
+    }
+  };
+  if (existsSync(claudeDir)) walkClaude(claudeDir, '');
+  if (claudeFiles.length > CLAUDE_MAX_FILES) add('DIRECTORY_LIMIT', `${VENDORS.claude.dir} has ${claudeFiles.length} files, over ${CLAUDE_MAX_FILES}`);
+  for (const f of claudeFiles) {
+    if (!IMAGE.test(f) && statSync(join(claudeDir, f)).size > CLAUDE_MAX_TEXT_BYTES) add('DIRECTORY_LIMIT', `${VENDORS.claude.dir}/${f} is over 256 KiB`);
   }
 
   // Components: each vendor folder holds only its own manifest folder and the allowed entries.
