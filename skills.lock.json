@@ -21,8 +21,6 @@
     "dreamlake-session-archives",
     "dreamlake-tasks",
     "dreamlake-workflows",
-    "launch-claude-remote",
-    "launch-codex-chat",
     "sim-to-mcap",
     "video-labeling-workflow"
   ]

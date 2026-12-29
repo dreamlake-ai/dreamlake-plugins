@@ -21,6 +21,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 export const SOURCE_REPO = 'dreamlake-ai/dreamlake-skills';
 export const COMPATIBILITY =
   "Needs the DreamLake MCP tools or the DreamLake CLI (dl). Before the first DreamLake step, check which works (call whoami; run `command -v dl || ls ~/.local/bin/dl`, `dl auth status` and, in Codex, `env | grep CODEX_SANDBOX`). If a check or a DreamLake command fails, read ../dreamlake-cli/actions/setup.md and give the user its fix before you answer; never just stop. In claude.ai, the Claude app or ChatGPT, use the MCP tools; the CLI runs only on the user's computer.";
+// Catalog skills the plugins leave out. These start new Claude or Codex
+// sessions with permission prompts and the sandbox turned off; Anthropic's
+// directory policy forbids getting around those guardrails, and its security
+// scan rejects plugins that change Claude's permission settings. Users who
+// want them can still install them with `dl skill`.
+export const EXCLUDED_SKILLS = ['launch-claude-remote', 'launch-codex-chat'];
 const SKILL_DIRS = ['plugins/claude/dreamlake/skills', 'plugins/openai/dreamlake/skills'];
 const MANIFESTS = ['plugins/claude/dreamlake/.claude-plugin/plugin.json', 'plugins/openai/dreamlake/.codex-plugin/plugin.json'];
 const LOCK = 'skills.lock.json';
@@ -75,7 +81,9 @@ function readJson(path) {
 // release.dir is an extracted skills.tar.gz: catalog.json plus one folder per skill.
 export function applyRelease(root, { dir, tag, sha256 }) {
   const catalog = JSON.parse(readFileSync(join(dir, 'catalog.json'), 'utf8'));
-  const skills = Object.keys(catalog.skills ?? {}).sort();
+  const skills = Object.keys(catalog.skills ?? {})
+    .filter((name) => !EXCLUDED_SKILLS.includes(name))
+    .sort();
   if (skills.length === 0) throw new Error('CATALOG_EMPTY: catalog.json lists no skills');
   for (const name of skills) {
     if (!existsSync(join(dir, name, 'SKILL.md'))) throw new Error(`SKILL_MISSING: ${name} has no SKILL.md`);
