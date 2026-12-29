@@ -1,0 +1,56 @@
+{
+  "review": {
+    "test_cases": {
+      "positive": [
+        {
+          "description": "List recent memos and summarize them",
+          "prompt": "Summarize my latest memos.",
+          "tools_triggered": "memos_list, memos_read",
+          "expected_behavior": "Lists the most recent memos in the test account and gives a one-line summary of each, with its title."
+        },
+        {
+          "description": "Find memos by meaning",
+          "prompt": "Find my memos about gripper calibration.",
+          "tools_triggered": "memos_semantic_search",
+          "expected_behavior": "Returns the memos about gripper calibration, each with the section that matched."
+        },
+        {
+          "description": "List projects",
+          "prompt": "List my projects.",
+          "tools_triggered": "projects_list",
+          "expected_behavior": "Shows the projects in the test account with their descriptions."
+        },
+        {
+          "description": "Create a memo",
+          "prompt": "Create a memo titled \"Experiment review\" with a checklist of three follow-up tasks.",
+          "tools_triggered": "memos_create",
+          "expected_behavior": "Creates the memo in the test account and returns its title and a link to it."
+        },
+        {
+          "description": "Edit one part of a memo",
+          "prompt": "Add \"Check camera exposure\" to the checklist in my \"Experiment review\" memo.",
+          "tools_triggered": "memos_read, memos_patch_body",
+          "expected_behavior": "Adds the item to that memo's checklist and leaves the rest of the memo unchanged."
+        }
+      ],
+      "negative": [
+        {
+          "description": "Weather is outside DreamLake, so no DreamLake tool should run.",
+          "prompt": "What's the weather in San Francisco today?"
+        },
+        {
+          "description": "A general coding question needs no DreamLake data, so no DreamLake tool should run.",
+          "prompt": "Write a Python function that reverses a linked list."
+        },
+        {
+          "description": "DreamLake can't send email. ChatGPT should say so instead of calling a DreamLake tool.",
+          "prompt": "Email my team the notes from today's meeting."
+        }
+      ]
+    },
+    "commerce": false
+  },
+  "publication": {
+    "release_notes": "First public release. Search, read and edit your DreamLake Memos, and work with Projects, datasets, artifacts, bundles, hosts and workflows."
+  }
+}

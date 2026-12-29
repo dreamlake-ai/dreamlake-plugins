@@ -14,5 +14,6 @@ The DreamLake plugin marketplace: Claude reads `.claude-plugin/` and `plugins/cl
 - The Claude manifest takes no `icon`, `documentationUrl`, `supportUrl`, `privacyPolicyUrl` or `termsOfServiceUrl`: claude.ai strips them with a warning.
 - No hooks, `bin/`, agents, commands, `.app.json` or secrets in a plugin.
 - Each vendor folder names only its own apps in its copy.
+- Directory listing materials live in `listing/` (see its README). Re-render the screenshots with `scripts/render-screenshots.mjs`, never by hand, and keep their sample data made up and in English. Build the OpenAI upload with `scripts/pack-openai.mjs`.
 - Before a PR, run `node --test scripts/*.test.mjs`, `node scripts/check.mjs`, `claude plugin validate . --strict` and `claude plugin validate plugins/claude/dreamlake --strict`.
 - Test on every surface (claude.ai, Claude desktop, Claude Code, ChatGPT web and desktop, Codex) before announcing a change.
