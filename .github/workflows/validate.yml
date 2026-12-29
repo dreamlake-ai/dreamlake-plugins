@@ -23,7 +23,7 @@ jobs:
           node-version: 22
 
       - name: Unit tests
-        run: node --test scripts/sync-skills.test.mjs scripts/check.test.mjs scripts/probe-mcp.test.mjs
+        run: node --test scripts/sync-skills.test.mjs scripts/check.test.mjs scripts/probe-mcp.test.mjs scripts/pack-openai.test.mjs
 
       - name: Repository checks
         env:
