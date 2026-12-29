@@ -57,7 +57,8 @@ do not guess one that is in neither page.
    ```
 
    - Missing package: `run_setup=["pip install -q NAME"]`.
-   - A system package, another PyTorch or a container image that the user names:
+   - A system package: [root](root.md), or an image that has it if many runs need it.
+   - Another PyTorch, or a container image that the user names, public or private:
      [own images](own-images.md).
    - A token, for example of Hugging Face or Weights & Biases: [secrets](secrets.md). Never put one
      in `env`, `run_setup`, a `pip install` link, an argument, the code or a file.
