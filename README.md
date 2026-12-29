@@ -24,7 +24,7 @@ claude mcp login plugin:dreamlake:dreamlake
 
 1. Click **Plugins** in the sidebar.
 2. Click **Add**, choose **Add marketplace**, and enter `dreamlake-ai/dreamlake-plugins`.
-3. Add **DreamLake** from that marketplace.
+3. Under **From your marketplaces**, click **+** next to **DreamLake**.
 4. Connect its **DreamLake** connector and sign in.
 
 On Team and Enterprise plans, an Owner first adds `https://mcp.dreamlake.ai/mcp` as a custom connector in Organization settings > Connectors.
