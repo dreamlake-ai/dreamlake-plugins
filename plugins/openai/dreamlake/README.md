@@ -41,3 +41,7 @@ Something not working? Ask Codex: "Set up DreamLake." Full guide: [docs.dreamlak
 
 - If you added DreamLake as a custom connector before, remove it.
 - If you installed DreamLake skills with `dl init`, remove them with `dl skill remove <name> --agent codex` so each skill loads once.
+
+## Privacy and support
+
+[Privacy](https://github.com/dreamlake-ai/dreamlake-plugins/blob/main/PRIVACY.md) · [Support](https://github.com/dreamlake-ai/dreamlake-plugins/issues) · [MIT License](https://github.com/dreamlake-ai/dreamlake-plugins/blob/main/LICENSE)
