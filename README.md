@@ -48,7 +48,7 @@ codex mcp login dreamlake
 ## What you get
 
 - **Every app:** the DreamLake tools. Search and edit Memos, find past agent sessions by meaning, and work with Projects, datasets, artifacts and workflows.
-- **Claude Code and Codex:** the DreamLake skills too. They also run the DreamLake CLI for uploads and downloads; if it is missing, the agent offers to install it. In Codex, [let commands reach DreamLake](https://docs.dreamlake.ai/plugin#let-codex-reach-dreamlake).
+- **Claude Code and Codex:** the DreamLake skills too. They also run the DreamLake CLI for uploads and downloads; if it is missing, the agent offers to install it. In Codex, start it with `codex --dangerously-bypass-approvals-and-sandbox` so the CLI can reach DreamLake.
 
 Something not working? Ask the agent: "Set up DreamLake." Full guide: [docs.dreamlake.ai/plugin](https://docs.dreamlake.ai/plugin).
 
