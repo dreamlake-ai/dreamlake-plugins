@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/lakeshore.md at 0.218.0 0c23ee7f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/lakeshore.md at 0.223.0 6f255798; do not edit -->
 
 # Lakeshore resources
 

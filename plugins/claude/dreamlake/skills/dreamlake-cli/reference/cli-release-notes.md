@@ -1,6 +1,31 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.218.0 0c23ee7f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.223.0 6f255798; do not edit -->
 
 # Release notes
+
+## 0.223.0 — Stages of one session
+
+- TypeScript agents accept `stageOf` to group successive objectives of one session. See [Stages of one session](https://cli.dreamlake.ai/workflows/live#stages-of-one-session).
+
+## 0.222.0 — Chat with one of your agents
+
+- `dl agents chat --agent <name>` chats with an agent from your namespace instead of the built-in one, like picking it with `/agent` in the browser. `dl sessions chat` has the same option. See [Chat with the built-in agent](cli-agents.md#chat-with-the-built-in-agent).
+- If the agent is missing or unavailable, the command says why and sends no message. Agents that require arguments are not supported yet.
+
+## 0.221.0 — Live workflows
+
+- [Live commands](cli-workflows.md#live-workflows) stream changes to a canvas. Watch a session in the terminal or export its history.
+- Preview a local Claude Code or Codex run with `dl workflow recover show --dry-run` before sending it.
+- TypeScript programs can use `@dreamlake/dreamlake-cli/workflow` or `client.workflow(namespace)` in the API.
+
+## 0.220.0 — Preview and run a frozen Dash grid
+
+- Use `dl dash grid register --dry-run` to preview a grid from a trusted research-template checkout. Register the frozen rows and inspect them with `dl dash grid read`.
+- Select a row with `dl dash grid tui` or `dl dash grid run --slug`. With a saved submission receipt, use `dl dash grid reconnect` to verify the same attempt. This first version requires a direct CPU host and shared storage. See [Registered Dash grids](cli-experiments.md#registered-dash-grids).
+
+## 0.219.0 — A busy server is asked again, and missing output is explained
+
+- `dl run` and `dl runnable run` send a submission again when the server was busy, with the same request ID, for about a minute at most. Before, they failed with HTTP 409. The message for every other HTTP 409 now says what is wrong, such as a host that is not online.
+- When a host does not send the output of runs, `dl run` and `dl runs logs` say so and name the setting. Before, they printed nothing. See [Runs](https://cli.dreamlake.ai/runs#when-a-host-sends-no-output).
 
 ## 0.218.0 — Copy Memos across workspaces
 
