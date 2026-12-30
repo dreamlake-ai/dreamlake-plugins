@@ -1,7 +1,7 @@
 {
   "source": "dreamlake-ai/dreamlake-skills",
-  "tag": "v2026.12.29",
-  "sha256": "1d6727fd725141ed3ad6ab6a94fa2b5006b4b69337ff23148fa98bedb380fae0",
+  "tag": "v2026.12.30",
+  "sha256": "51b088ecafaab9faf72bb2266dff2ebb9c16391c174820ebc227d808e777ad25",
   "skills": [
     "dreamlake-agents",
     "dreamlake-annotations",
