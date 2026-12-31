@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/registered-udf.md at 0.218.0 0c23ee7f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/registered-udf.md at 0.225.0 98d0e33f; do not edit -->
 
 # Execute a registered Python UDF
 
