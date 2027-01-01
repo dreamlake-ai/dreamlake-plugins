@@ -1,7 +1,7 @@
 {
   "source": "dreamlake-ai/dreamlake-skills",
-  "tag": "v2026.12.29",
-  "sha256": "1d6727fd725141ed3ad6ab6a94fa2b5006b4b69337ff23148fa98bedb380fae0",
+  "tag": "v2027.01.01",
+  "sha256": "19e58518e5097f0722954dccd7f5d1ec6d02aab516b36d85a2c181fac368a74b",
   "skills": [
     "dreamlake-agents",
     "dreamlake-annotations",
@@ -19,6 +19,7 @@
     "dreamlake-runbooks",
     "dreamlake-scenes",
     "dreamlake-session-archives",
+    "dreamlake-session-sync",
     "dreamlake-tasks",
     "dreamlake-workflows",
     "sim-to-mcap",
