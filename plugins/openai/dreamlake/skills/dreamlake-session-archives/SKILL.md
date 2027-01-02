@@ -1,12 +1,12 @@
 ---
 name: dreamlake-session-archives
-description: Configure local session Sources and archives, inspect native relationships, and manage personal session names and list placement without changing provider records or granting remote execution.
+description: Manage existing enrolled session archives, storage and coverage, inspect native relationships and organize saved sessions without changing provider records or granting remote execution.
 compatibility: Needs the DreamLake MCP tools or the DreamLake CLI (dl). Before the first DreamLake step, check which works (call whoami; run `command -v dl || ls ~/.local/bin/dl`, `dl auth status` and, in Codex, `env | grep CODEX_SANDBOX`). If a check or a DreamLake command fails, read ../dreamlake-cli/actions/setup.md and give the user its fix before you answer; never just stop. In claude.ai, the Claude app or ChatGPT, use the MCP tools; the CLI runs only on the user's computer.
 ---
 
 # DreamLake session archives
 
-Use for configured local session Sources, their archive destination and audience,
+Use for enrolled session Sources, their archive destination and audience,
 consent and progress for session uploads, or native parent/child and agent
 relationships, or personal session names and list placement. Check the deployed capabilities;
 installing this skill does not enable an unreleased feature.
@@ -15,10 +15,12 @@ installing this skill does not enable an unreleased feature.
 | --- | --- |
 | Give sessions useful personal names, move a child to the top level, or hide/restore a session in your list | [Manage personal session presentation](actions/presentation.md) |
 | Explain native ancestry, inspect parent/child or agent membership, or reconcile authorized relationship metadata | [Inspect native relationships](actions/native-lineage.md) |
-| Set up automatic local discovery and a personal or organization archive destination; inspect storage isolation | [Configure a session Source](actions/configure.md) |
+| Configure an enrolled archive destination or inspect storage isolation | [Configure a session Source](actions/configure.md) |
 | Upload an inspected session or approved history; inspect coverage, a blocked Source or an interrupted upload | [Approve and verify archival](actions/archive.md) |
 
-Use `dreamlake-lakeshore` for host enrollment, SSH and opening an exact native
+Use `dreamlake-session-sync` for independent local sources, a local scan,
+a watcher or a Nymph collector migration. Never register a host to solve
+a local sync problem. Use `dreamlake-lakeshore` for host enrollment, SSH and opening an exact native
 terminal session. Use the session-links action of `dreamlake-cli` for Memo or
 Artifact affiliations and the legacy explicit conversation-export command.
 Do not substitute those uploads for the configured archive service.

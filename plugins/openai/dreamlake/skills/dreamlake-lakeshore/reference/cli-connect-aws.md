@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/connect-aws.md at 0.218.0 0c23ee7f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/connect-aws.md at 0.227.0 ed45b83b; do not edit -->
 
 # Connect AWS to DreamLake
 
