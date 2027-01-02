@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/auth.md at 0.218.0 0c23ee7f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/auth.md at 0.226.0 b15fc661; do not edit -->
 
 # Authentication and namespaces
 
@@ -8,6 +8,17 @@ its **environment** chooses a deployment, and its **default namespace** chooses
 where resource commands operate. Selecting `fortyfive` or `acme-robotics` does
 not change your signed-in account or grant access. The server checks permissions
 on every operation.
+
+## Login and source authorization
+
+`dl login` authenticates the selected account. It never requests node setup
+or history access. `--no-nymph` remains a compatibility option. Source
+registration and renewal require the personal login for the intended server.
+Review the destination in [Session Sync setup](https://cli.dreamlake.ai/session-sync#authorize-a-source),
+including when a repository has its own default namespace. A machine identity,
+API token or agent turn cannot authorize a source. The background service
+uses its own scoped credential. To stop uploads permanently, disable the
+source and verify revocation before removing your login.
 
 ## Remote-managed namespace defaults
 

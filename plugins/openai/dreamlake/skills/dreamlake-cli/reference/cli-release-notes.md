@@ -1,6 +1,81 @@
-<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.218.0 0c23ee7f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/release-notes.md at 0.226.0 b15fc661; do not edit -->
 
 # Release notes
+
+## 0.226.0 — Score a policy on a robot task with one command
+
+- `dl bundle run` takes a robot task from a bundle and a policy from your computer, runs new starts on
+  your team's compute, and shows one score and a page with every start. It needs
+  [uv](https://docs.astral.sh/uv/getting-started/installation/), and no simulator on your computer.
+  `dl bundle result` waits for the score later or from another computer, and `dl bundle cancel` stops
+  the evaluation. See [Score a policy on a robot task](https://cli.dreamlake.ai/bundles/evaluate).
+- `dl source upload` sends and compares up to eight files at a time, which is much faster for many small
+  files.
+- `dl bundle visibility` shows and sets who can open a bundle or a single entry, also an entry of a
+  private bundle. See [Set who can open a bundle or an entry](https://cli.dreamlake.ai/bundles/reference#set-who-can-open-a-bundle-or-an-entry).
+- A static page can read [private bundles](cli-artifacts.md#let-readers-use-private-bundles) at one exact version,
+  and `dl artifact bundle-access` chooses which readers may open them.
+- Interactive chat can offer the provider's own terminal interface and new conversations at full access.
+  Both are off until you [turn them on](cli-sessions-control.md#full-access-and-the-native-console) for a runner.
+- A live workflow can record a [function call](https://cli.dreamlake.ai/workflows/live#record-a-function), with its bundle, its
+  method and one image as the result.
+- A new [interactive chat](cli-sessions-control.md) reserves its session before the first message is sent, and
+  Claude Code may hold itself to its stricter `default` mode. `dl sessions serve --sandbox-host` accepts
+  host enrollments that list `lanes`. An older CLI cannot open the state of a runner that this version has
+  used for interactive chat.
+
+## 0.225.1 — Agent guidance for optional tools
+
+- The [bundled CLI skill](cli-skills.md) now guides agents through plugin ownership
+  checks and links to saved sessions without uploading local conversations.
+- The catalog includes `dreamlake-session-sync`. Install it with
+  `dl skill install dreamlake-session-sync` for setup, source management,
+  sync checks and [migration](https://docs.dreamlake.ai/session-sync/migration).
+  Installing the skill leaves plugin installation and upload consent separate.
+
+## 0.225.0 — Optional tools and local session sync
+
+- The installers and CLI updater handle the CLI alone. Add [official plugins](cli-plugins.md)
+  explicitly. Existing standalone DreamBot and Nymph installations keep their ownership.
+- Login no longer offers compute setup. New [Nymph](https://cli.dreamlake.ai/nymph) enrollments start with
+  Coding Agent history collection off.
+- [Session Sync](https://cli.dreamlake.ai/session-sync) supports local Codex and Claude Code directories,
+  separate grants, full or metadata-only sync, background collection and rollback.
+  Follow the [migration guide](https://docs.dreamlake.ai/session-sync/migration)
+  for an existing collector. Remote `dl sessions sync` still discovers metadata.
+- Memo and Artifact links send metadata only. An older
+  `DREAMLAKE_CONVERSATION_FILE` setting is ignored. For an approved file,
+  use [explicit upload](cli-sessions.md#optional-conversation-upload-0790).
+
+## 0.224.0 — Evidence for reviewing an agent's tools
+
+- `dl agents suggest-tools --evidence <file>` saves the instructions, chats and tool descriptions behind the advice in a private file, for a person or a coding agent to review. See [Suggest tools from past chats](cli-agents.md#suggest-tools-from-past-chats).
+
+## 0.223.0 — Stages of one session
+
+- TypeScript agents accept `stageOf` to group successive objectives of one session. See [Stages of one session](https://cli.dreamlake.ai/workflows/live#stages-of-one-session).
+- `dl agents suggest-tools <agent>` compares an agent's tool list with your recent chats and the agent's instructions, and says what to add or check. It saves only with `--apply`. See [Suggest tools from past chats](cli-agents.md#suggest-tools-from-past-chats).
+
+## 0.222.0 — Chat with one of your agents
+
+- `dl agents chat --agent <name>` chats with an agent from your namespace instead of the built-in one, like picking it with `/agent` in the browser. `dl sessions chat` has the same option. See [Chat with the built-in agent](cli-agents.md#chat-with-the-built-in-agent).
+- If the agent is missing or unavailable, the command says why and sends no message. Agents that require arguments are not supported yet.
+
+## 0.221.0 — Live workflows
+
+- [Live commands](cli-workflows.md#live-workflows) stream changes to a canvas. Watch a session in the terminal or export its history.
+- Preview a local Claude Code or Codex run with `dl workflow recover show --dry-run` before sending it.
+- TypeScript programs can use `@dreamlake/dreamlake-cli/workflow` or `client.workflow(namespace)` in the API.
+
+## 0.220.0 — Preview and run a frozen Dash grid
+
+- Use `dl dash grid register --dry-run` to preview a grid from a trusted research-template checkout. Register the frozen rows and inspect them with `dl dash grid read`.
+- Select a row with `dl dash grid tui` or `dl dash grid run --slug`. With a saved submission receipt, use `dl dash grid reconnect` to verify the same attempt. This first version requires a direct CPU host and shared storage. See [Registered Dash grids](cli-experiments.md#registered-dash-grids).
+
+## 0.219.0 — A busy server is asked again, and missing output is explained
+
+- `dl run` and `dl runnable run` send a submission again when the server was busy, with the same request ID, for about a minute at most. Before, they failed with HTTP 409. The message for every other HTTP 409 now says what is wrong, such as a host that is not online.
+- When a host does not send the output of runs, `dl run` and `dl runs logs` say so and name the setting. Before, they printed nothing. See [Runs](https://cli.dreamlake.ai/runs#when-a-host-sends-no-output).
 
 ## 0.218.0 — Copy Memos across workspaces
 
