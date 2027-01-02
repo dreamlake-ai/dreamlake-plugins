@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workspaces.md at 0.1.444 321083fea; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workspaces.md at 0.1.472 bb8f1b056; do not edit -->
 
 # Profiles and workspaces
 
@@ -156,7 +156,8 @@ must first make another member an owner or maintainer. Leaving or being removed
 from the organization removes every team membership in it and the Project grants
 that person issued in the organization's Projects. Direct Project grants **to** a
 removed person are kept by default, so deliberate external-collaborator access
-survives; an owner can opt in to deleting them as part of the removal (see
+survives; an owner can opt in to ending them, and direct grants on the organization's
+private bundles, as part of the removal (see
 [Project access](https://docs.dreamlake.ai/workspaces/project-access)). A removed or departed person
 immediately stops receiving access through the team's Project grants and machine
 grants; connections they opened through a team machine grant are closed
@@ -384,8 +385,3 @@ the organization's full catalog and displays the six most recent entries.
 
 [Project names and addresses](https://docs.dreamlake.ai/workspaces/project-addresses) explains automatic
 slugs, separate custom settings, preserved old links, and rename conflicts.
-
-## Saved URLs
-
-Save web and DreamLake addresses as [link files](https://docs.dreamlake.ai/links) in Project, Source,
-and Bindr file lists. They use the ordinary file preview and actions.

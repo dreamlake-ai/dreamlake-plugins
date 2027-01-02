@@ -1,4 +1,4 @@
-<!-- generated from https://cli.dreamlake.ai/sources.md at 0.218.0 0c23ee7f; do not edit -->
+<!-- generated from https://cli.dreamlake.ai/sources.md at 0.229.0 ca54989a; do not edit -->
 
 # Sources
 
@@ -204,7 +204,7 @@ see [Uploading](https://cli.dreamlake.ai/uploading).
   total and 255 bytes per segment. Nothing is normalized — a non-canonical
   path is rejected. Paths under `.dreamfs` are reserved.
 - Bytes go straight from your machine to storage through short-lived
-  (60-minute) presigned URLs, one file after another. There is no finalize
+  (60-minute) presigned URLs, up to eight files at a time. There is no finalize
   step: a completed file is visible on the next `browse` or `stat`.
 
 > **Warning:** If the path already exists in the managed layer, the upload **replaces** it.
@@ -466,9 +466,3 @@ read local directories or CLI login state.
 
 See [Custom Source visualization](https://docs.dreamlake.ai/sources/custom-visualization)
 for the configuration, the browser's read-only data bridge, isolation and Python examples.
-
-## Saved URLs
-
-Use [Links](https://cli.dreamlake.ai/links) to save web and DreamLake URLs as ordinary files in Projects, Sources, and Bindrs. The guide
-covers list, add, read, update and remove commands, immutable resource IDs,
-creation recovery, version conflicts, and the TypeScript API.

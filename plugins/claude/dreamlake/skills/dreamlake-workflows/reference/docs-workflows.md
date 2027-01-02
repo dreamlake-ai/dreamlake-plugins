@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/workflows.md at 0.1.444 321083fea; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/workflows.md at 0.1.473 63f2a9bd2; do not edit -->
 
 {/* FigWf* come from the site-wide mdxComponents map in site.config.ts —
     no import needed. */}
@@ -8,9 +8,16 @@
   A workflow is a typed graph of data production: ordered **stages** whose
   member nodes do the work — deterministic **compute** (UDFs), judgment-making
   **agents**, statistical **samplers**, and **control flow** — joined by typed
-  data edges. You push it from the terminal and it renders as a live canvas.
+  data edges. You push it from the terminal and open it in Workflow Builder.
 
-> **Note:** This page is about the **WorkflowSpec** — the typed stage/node graph you push
+Open **Workflow Builder** at `/{namespace}/workflow-builder` to edit a spec.
+Older spec links with `?version=` keep that version when they redirect.
+To follow running Python programs or inspect agent sessions, open
+**Workflows** and see [Live Workflows](docs-workflows-live.md).
+
+> **Note:** To show a program as it runs, [stream a run](https://docs.dreamlake.ai/workflows/stream).
+>
+>   This page is about the **WorkflowSpec** — the typed stage/node graph you push
 >   as JSON and run on a canvas. Claude Code's JS orchestration scripts and Python
 >   pipelines are also called workflows, share the `Workflow` server model, and
 >   answer to the same CLI. If that is what you came for, start at
@@ -91,7 +98,7 @@ writes.
 ## Version it
 
 Pushes never overwrite. Each one appends an immutable version, and the
-**spec picker** on the workflow page pins the canvas to any of them —
+**spec picker** in Workflow Builder pins the canvas to any of them —
 pick the latest to resume following pushes.
 
 Editing a node's settings on the canvas and pressing **Apply** does the same
@@ -137,14 +144,10 @@ A mount/reference of this resource blocks
 the entire transfer rather than silently excluding it. Its existing independent
 sharing and released Project-derived content access remain available.
 
-## Saved URLs
+## Hold wires together
 
-Save web and DreamLake addresses as [link files](https://docs.dreamlake.ai/links) in Project, Source,
-and Bindr file lists. They use the ordinary file preview and actions.
-
-### Shared ribbon clips
-
-A v1 document can include `presentation.clips`. Each clip identifies two or more existing edges and its position in horizontal canvas coordinates. The vertical view swaps the axes. `expanded` optionally records the initial display state. Moving a clip or inspecting one of its edges can be saved as a new document version. The scheduler receives the original nodes and edges after the server removes presentation metadata.
+When many edges run side by side, a clip holds them together as one ribbon.
+Put clips in `presentation.clips` of the spec. Each clip identifies two or more existing edges and its position in horizontal canvas coordinates. The vertical view swaps the axes. `expanded` optionally records the initial display state. Moving a clip or inspecting one of its edges can be saved as a new document version. The scheduler receives the original nodes and edges after the server removes presentation metadata.
 
 ```json
 {

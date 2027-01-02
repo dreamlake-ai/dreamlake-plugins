@@ -1,4 +1,4 @@
-<!-- generated from https://docs.dreamlake.ai/lakeshore/function-runs.md at 0.1.444 321083fea; do not edit -->
+<!-- generated from https://docs.dreamlake.ai/lakeshore/function-runs.md at 0.1.472 bb8f1b056; do not edit -->
 
 # Function runs
 
@@ -48,7 +48,7 @@ instead of the first line.
 
 ```bash file="terminal"
 curl -fsSL https://dl.dreamlake.ai/install.sh | bash
-dl login --no-nymph                  # --no-nymph: do not set up this computer as a worker
+dl login
 dl lakeshore list --namespace <namespace>             # the compute connections of a namespace
 dl lakeshore use --global <namespace>/<connection>    # the one that runs your functions
 pip install -U dreamlake-lakeshore                    # 0.6.4 or later
@@ -341,6 +341,70 @@ runs finish out of order. Up to 100 runs can be open at once.
 By default the first failure ends the batch. Pass `return_exceptions=True`
 to keep going. The exception takes the place of that file’s result.
 Pressing Ctrl-C or leaving the loop with `break` cancels the remaining runs.
+
+### Many async calls
+
+For an `async def` function, `.map()` is an async iterator. The limit of 100 runs stays:
+
+```python
+import asyncio
+
+@dls.udf(config=dls.RunConfig(resources={"cpu": 1}))
+async def score(episode: int) -> float: ...
+
+async def main():
+    async for value in score.map(range(10_000), return_exceptions=True):
+        print(value)
+
+asyncio.run(main())
+```
+
+`asyncio.gather` with `.remote()` has **no limit**. It submits every call at once. With thousands of calls:
+
+- **Your computer** can run out of threads and connections. Each waiting call holds about two threads and
+  three connections or files. When connections run out, the SDK keeps trying, and everything takes longer.
+- **Your team** waits. Runs with the same priority start in the order they were submitted, so a run that
+  somebody submits later usually starts after all of yours.
+
+So use `.map()` for many inputs of one function, and `gather` for a few calls, such as different functions
+at the same time. If you need `gather` for many, set the limit yourself:
+
+```python
+async def main():
+    gate = asyncio.Semaphore(100)
+
+    async def one(episode):
+        async with gate:
+            return await score.remote(episode)
+
+    scores = await asyncio.gather(*(one(e) for e in range(10_000)), return_exceptions=True)
+```
+
+If each input takes only seconds, give one run a list of them. Starting a run takes a few
+seconds by itself.
+
+## One run for each key
+
+A program that is started again submits the same work again. Give each piece of work a key, and
+it runs once. This needs `dreamlake-lakeshore` 0.13.0 or newer.
+
+```python
+run_id = train.submit(1000, _key="ablation/lr=0.1")   # starts a run
+run_id = train.submit(1000, _key="ablation/lr=0.1")   # the same run, nothing new starts
+loss = train.remote(1000, _key="ablation/lr=0.1")     # waits for that run
+
+dls.find_run("ablation/lr=0.1")                       # its ID, or None
+```
+
+It works from any computer, and also when two submit at the same moment.
+
+- **Only the key counts.** The arguments and the code are not compared. Put what makes the
+  difference into the key.
+- A key counts for one queue and one compute connection. If somebody in your team has used it,
+  you get their run, or an error if you may not see it. Begin your keys with your project.
+- A key stays taken when its run failed or was cancelled. To try again, use a new one, such as
+  `"ablation/lr=0.1 #2"`.
+- Ctrl-C stops the run only if your program started it.
 
 ## Your code and packages
 

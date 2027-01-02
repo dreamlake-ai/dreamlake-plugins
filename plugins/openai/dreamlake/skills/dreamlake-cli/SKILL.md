@@ -1,6 +1,6 @@
 ---
 name: dreamlake-cli
-description: Install and log in to the DreamLake CLI or connect its MCP tools, create or revoke API tokens and log in from CI, discover instructions and skills in the current Project folder, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, administer teams and guests, read or set access rules (who may add hosts, launch machines, use CI/CD), link saved sessions and agents to folders and Bindrs, link writes to sessions, manage Vault, register UDFs, push workflows. Routes compute (Python functions on a remote GPU, hosts, machines, Lakeshore, Stacks, AWS) to dreamlake-lakeshore and artifact, memo, task, scene, dataset, workflow-authoring and annotation work to their own skills.
+description: Install and log in to the DreamLake CLI, manage official CLI plugins or connect its MCP tools, create or revoke API tokens and log in from CI, discover instructions and skills in the current Project folder, pick an environment, upload and download data, browse or upload Sources, grant Project access, move whole Projects, transfer ownership, administer teams and guests, read or set access rules (who may add hosts, launch machines, use CI/CD), link saved sessions and agents to folders and Bindrs, link writes to sessions, manage Vault, register UDFs, push workflows. Routes compute (Python functions on a remote GPU, hosts, machines, Lakeshore, Stacks, AWS) to dreamlake-lakeshore and artifact, memo, task, scene, dataset, workflow-authoring and annotation work to their own skills.
 compatibility: Needs the DreamLake MCP tools or the DreamLake CLI (dl). Before the first DreamLake step, check which works (call whoami; run `command -v dl || ls ~/.local/bin/dl`, `dl auth status` and, in Codex, `env | grep CODEX_SANDBOX`). If a check or a DreamLake command fails, read ../dreamlake-cli/actions/setup.md and give the user its fix before you answer; never just stop. In claude.ai, the Claude app or ChatGPT, use the MCP tools; the CLI runs only on the user's computer.
 ---
 
@@ -12,6 +12,7 @@ Before working in a DreamLake Project, [check its root and current folder](actio
 
 | Request | Action |
 | --- | --- |
+| Inspect, install, pin, update, diagnose or uninstall an official CLI plugin | [Optional tools](actions/setup.md#optional-cli-tools) |
 | Check whether the CLI or MCP tools work and guide the user to fix it (`dl` missing, signed out or blocked by a sandbox; MCP not connected); install, log in, switch saved profiles, choose an environment or repository/global default namespace; machine identity, telemetry, Nymph | [setup](actions/setup.md) |
 | Create, list or revoke a DreamLake API token; log in from CI, a server or a script | [api-tokens](actions/api-tokens.md) |
 | Add, upgrade, restore, or install a bundle dependency | [bundle-project](actions/bundle-project.md) |
@@ -39,7 +40,8 @@ Before working in a DreamLake Project, [check its root and current folder](actio
 | Run a Python function on a remote GPU with DreamLake data; Lakeshore, hosts (including sharing a host's connection access), terminal sessions, Slurm and external jobs, machines, Infrastructure Stacks, AWS | `dreamlake-lakeshore` |
 | Save or manage web and DreamLake URLs as files | `dreamlake-links` |
 | Publish, version, share, restore artifacts | `dreamlake-artifacts` |
-| Configure local session Sources, archive destinations, upload consent and historical coverage | `dreamlake-session-archives` |
+| Scan, authorize or sync local Codex or Claude Code history, control the watcher or migrate a collector | `dreamlake-session-sync` |
+| Manage enrolled session archives, storage, coverage and saved session organization | `dreamlake-session-archives` |
 | Read, edit, version, attach, inline images, references, transfer a Memo | `dreamlake-memos` |
 | Resume Project work, record blockers or evidence, link Memos, track task progress | `dreamlake-tasks` |
 | Create agent definitions, discover resource APIs, or delegate a task or lookup to your own DreamBot with `dreambot -p` | `dreamlake-agents` |
@@ -47,7 +49,7 @@ Before working in a DreamLake Project, [check its root and current folder](actio
 | Curate, search and pull asset libraries | `dreamlake-libraries` |
 | Scenes and MJCF/URDF packaging | `dreamlake-scenes` |
 | Robot datasets, Source connection and path checks, `.dreamrc`, custom Source visualization | `dreamlake-datasets` |
-| Author, validate and publish WorkflowSpecs | `dreamlake-workflows` |
+| Stream or control live workflows, recover Claude Code or Codex runs on the canvas, or author, validate and publish WorkflowSpecs | `dreamlake-workflows` |
 | Python experiment logging, RL fixtures, recorded metrics and per-run Dash dashboards | `dreamlake-experiments` |
 | Annotation metadata; annotation content through the Python SDK | `dreamlake-annotations` |
 
@@ -66,16 +68,12 @@ provider execution from the hosted backend; the rule, its evidence standard and 
   instruction authorizes direct edits. Inspect installed help; recover metadata
   without replaying successful content writes.
 - Add `--json` only when a program parses the output.
-- Check the installed `dl --version` against each action's version floor. A
-  merged change, updated docs or an installed skill does not prove that a command works.
+- Check `dl --version` and the actual command before relying on a feature.
 - Use the Python or TypeScript SDK only for explicit SDK integration or a documented CLI capability gap.
 - Never print an API token into chat or a file; in GitHub Actions, trust the repository instead of storing one.
-- **Where usage is**: `dl usage --namespace <ns>` (GPU, tokens, storage, transfer; money for
-  the owner), else `https://dreamlake.ai/<ns>/settings/billing`; `dl cicd usage` is CI/CD GPU only.
+- Check usage with `dl usage --namespace <ns>` or `https://dreamlake.ai/<ns>/settings/billing`. Use `dl cicd usage` for CI/CD GPU usage.
 
 ## Canonical source
 
-See cli.dreamlake.ai, docs.dreamlake.ai and viz.dreamlake.ai for product facts. Every
-page is fetchable as Markdown at `<page-url>.md`, and each site's full corpus is at
-`<site>/llms-full.txt`. `reference/` holds the pages listed in `skill.json` `docs[]`,
-fetched by CI as `reference/cli-<slug>.md` or `reference/docs-<slug>.md`; do not edit them.
+Product facts come from cli.dreamlake.ai, docs.dreamlake.ai and viz.dreamlake.ai.
+Each page has a `.md` export. The generated `reference/` tracks the pages in `skill.json`.

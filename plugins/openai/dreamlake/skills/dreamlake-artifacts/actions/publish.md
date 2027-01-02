@@ -12,6 +12,12 @@ Use the required `dreamlake-cli` skill for installation/authentication; check
 intended namespace, existing ID, metadata and access policy. Use a new ID only
 for a separate artifact. Apply [author](author.md) before publishing new content.
 
+After publishing, verify any contributing session against the exact
+artifact ID and version. Use the session-links action of `dreamlake-cli`
+to read back the association and repair only a missing link. Preserve
+visibility, prior links and the successful content write. Neither a
+publication nor an association grants permission to sync conversation text.
+
 ## Tag a guide or update existing tags
 
 Check `dl artifact push --help` and `dl artifact meta set --help` for tag support.
@@ -30,6 +36,14 @@ dl artifact meta show guide
 For tag-only edits, verify the saved labels and unchanged content version.
 Only clear tags on explicit request. If the server does not confirm the change,
 check the saved metadata before retrying and report any missing support.
+
+## A page that reads private bundles
+
+For a `--site` page, list the exact bundle versions and entries under `privateBundles`
+in `artifact.config.json`, and ask for files by alias in the page
+([format](https://cli.dreamlake.ai/artifacts#static-sites-with-on-demand-files)). List only
+the entries the page shows. Pushing approves the list; it gives readers nothing. Then
+follow [Private bundles stay closed until granted](share.md#private-bundles-stay-closed-until-granted).
 
 ## Optional source provenance
 
